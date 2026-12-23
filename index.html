@@ -24,7 +24,7 @@ svg{width:20px;height:20px;flex:none;vertical-align:middle;fill:none;stroke:curr
 .row{justify-content:space-between}
 header,#shade,#close{display:none}
 aside{position:fixed;inset:0 auto 0 0;width:216px;background:white;border-right:var(--line);padding:32px 0;overflow:auto;z-index:4}
-aside .row,aside p{padding:0 18px}
+aside .row,aside p{padding:0 16px}
 @font-face{font-family:GameTitle;src:local("GT Flaire Black"),local("GT Flaire Bold"),local("GT Flaire")}
 .logo{font:400 1.5rem/1.04 GameTitle,Bowlby,sans-serif;letter-spacing:-.035em;text-transform:uppercase;transform:skew(-6deg);color:var(--accent);max-width:8ch}
 #quick{flex:none}
@@ -38,17 +38,19 @@ aside .row,aside p{padding:0 18px}
 
 aside p{font-size:.875rem;color:var(--muted)}
 nav{margin:32px 0}
-nav a{border-left:5px solid transparent;color:var(--ink);padding:14px 12px;font-weight:bold;text-decoration:none}
+nav a{border-left:5px solid transparent;color:var(--ink);padding:12px 16px 12px 11px;font-weight:bold;text-decoration:none}
 nav a[aria-current]{border-color:var(--accent);color:var(--accent);background:#fff2ee}
 #quick{margin-left:auto;color:var(--accent);font-size:1rem}
 #badge{margin-left:auto}
 body{--gutter:clamp(24px,3vw,48px);--rail:216px;padding-left:var(--rail)}
 main{margin:auto;padding:32px var(--gutter) calc(32px + var(--tray,0px));max-width:1080px}
-html{scroll-padding-bottom:calc(12px + var(--tray,0px))}
+html{scroll-padding-top:var(--sticky,0px);scroll-padding-bottom:calc(12px + var(--tray,0px))}
 #intro,#count{color:var(--muted)}
-#filters{position:sticky;top:0;padding-top:14px;background:var(--bg);z-index:1}
-.search{padding-left:14px;background:white;border:var(--line);border-radius:10px;color:var(--muted)}
+#filters{position:sticky;top:0;padding-top:12px;background:var(--bg);z-index:1}
+.search{padding-left:12px;background:white;border:var(--line);border-radius:10px;color:var(--muted)}
 .search input{flex:1;min-width:0;border:none;min-height:48px;color:var(--ink);padding-left:0}
+.search:focus-within{outline:2px solid #1265b1;outline-offset:-2px}
+.search input:focus-visible{outline:none}
 input::placeholder{color:var(--muted)}
 #tabs{border-bottom:var(--line);gap:20px}
 #tabs button,.plain,.link{border:0;border-radius:0;background:transparent;padding:0}
@@ -65,8 +67,9 @@ input::placeholder{color:var(--muted)}
 #cards.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(9rem,100%),1fr));gap:8px;background:none;overflow:visible}
 .grid button{min-height:48px;overflow-wrap:anywhere;padding:6px}
 .grid [aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
-#lineup{margin-top:14px}
-#track{min-width:min(9rem,100%);flex:1}
+#lineup{margin-top:12px}
+#clear{min-width:44px}
+#track{min-width:min(8.25rem,100%);flex:1}
 #tray{position:fixed;z-index:2;inset:auto 0 0 var(--rail);background:white;border-top:var(--line);box-shadow:0 -4px 16px #18243b0d;padding-bottom:env(safe-area-inset-bottom)}
 .trayBody{max-width:1080px;margin:auto;padding:8px var(--gutter);display:grid;gap:6px}
 #picks{display:flex;gap:8px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;min-width:0}
@@ -80,49 +83,51 @@ input::placeholder{color:var(--muted)}
 #picks button{background:#eef1f6;border:0;padding:5px 10px}
 .action{justify-content:center;background:var(--accent);color:white;border:0;width:100%;min-height:48px}
 
-dialog{width:min(560px,94vw);max-height:90dvh;padding:0;border:0;border-radius:12px;color:inherit}
+dialog{--sheet:20px;width:min(560px,94vw);max-height:90dvh;padding:0;border:0;border-radius:12px;color:inherit}
 dialog::backdrop,#shade{background:#18243b80}
 body:has(dialog[open]),body.open{overflow:hidden}
 #dismiss{margin-left:auto;flex:none}
-dialog .row,footer{position:sticky;background:white;padding:8px 20px;top:0;border-bottom:var(--line)}
+dialog .row,footer{position:sticky;background:white;padding:8px var(--sheet);top:0;border-bottom:var(--line)}
 footer{bottom:0;border:0;border-top:var(--line);padding-bottom:max(12px,env(safe-area-inset-bottom))}
-#bio{font-size:1.125rem;padding:20px;overflow-wrap:anywhere}
+#bio{font-size:1.125rem;padding:var(--sheet);overflow-wrap:anywhere}
 #racerName{font-size:1.6875rem;margin:6px 0}
-#bio h3{margin:22px 0 6px;font-size:1.1875rem}
-.note,details{padding:12px 0;border-bottom:var(--line)}
+#bio h3{margin:16px 0 4px;font-size:1.1875rem}
+.note{padding:8px 0}
+.note,details{border-bottom:var(--line)}
 .link{color:#194c83;text-decoration:underline;text-underline-offset:3px;text-align:left}
 .note small{margin-top:6px}
 .risk{color:#b42318}
 #rules h2{margin:24px 0 8px}
 summary{font-weight:bold;padding:10px 0}
-details p{margin:6px 0 12px}
+details p{margin:4px 0 12px}
+#rules summary{padding:14px 0}
 @media(hover:hover) and (pointer:fine){
  .entry:hover,.grid button:not([aria-pressed=true]):hover,nav a:not([aria-current]):hover{background:#edf1f5}
  .link:hover,.plain:hover{color:var(--accent)}
 }
 @media(max-width:800px){
- header{display:flex;align-items:center;gap:12px;position:sticky;top:0;min-height:3.5rem;padding:4px 16px;background:white;border-bottom:var(--line);z-index:2}
+ header{display:flex;align-items:center;gap:12px;position:sticky;top:0;min-height:3.5rem;padding:4px var(--gutter);background:white;border-bottom:var(--line);z-index:2}
  #menu,#close{display:block;width:44px}
  aside{display:none;width:min(84vw,280px);padding-top:8px}
  .open aside,.open #shade{display:block}
  #shade{position:fixed;inset:0;z-index:3}
  body{--rail:0px;--gutter:16px}
  main{padding-top:20px}
- #filters{top:3.5rem;padding-top:8px}
+ #filters{top:3.5rem}
  #tabs{gap:14px;font-size:1rem}
  #cards.grid{grid-template-columns:repeat(auto-fill,minmax(min(8rem,100%),1fr))}
 
- #lineup .row{gap:6px}
+ #lineup .row{gap:8px}
  #track{padding:6px}
  h1{font-size:1.6875rem}
  header .logo{font-size:1.125rem}
  #racerName{font-size:1.5rem}
- dialog{margin:auto 0 0;max-height:94dvh;width:100%;max-width:100%;border-radius:14px 14px 0 0}
+ dialog{--sheet:var(--gutter);margin:auto 0 0;max-height:94dvh;width:100%;max-width:100%;border-radius:14px 14px 0 0}
 }
 header,#tabs,#lineup .row,dialog .row{flex-wrap:wrap}
 #menu,#close{flex:none}
 
-@media(max-width:350px){header{gap:8px;padding-inline:10px}}
+@media(max-width:350px){header{gap:8px}}
 @media(max-width:30rem){
  #tabs{gap:0 12px}
 }
@@ -136,35 +141,36 @@ header,#tabs,#lineup .row,dialog .row{flex-wrap:wrap}
 .choices{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
 .choices button{flex:1 0 auto;overflow-wrap:anywhere}
 .choices button[aria-pressed=true],#questions button[aria-pressed=true]{background:var(--ink);color:white}
-#startRace{display:inline-block;padding:10px 0;font-weight:700}
-#live .row{flex-wrap:wrap}
+#startRace{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+#live .row{flex-wrap:wrap;margin:8px 0;gap:0 8px}
 #live select{width:100%;margin:8px 0 18px}
 #live label{display:block;font-weight:700;margin-top:16px}
 #events{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(6.6rem,100%),1fr))}
 #events button{padding:4px}
-#live .row{margin:4px 0}
+
 #manage{padding:0}
 #events{margin-bottom:8px}
 #alerts{scroll-margin-top:4rem}
 #live .caveat{margin-top:10px}
 #topics button{flex:1 1 9rem}
-#faces{gap:6px}
-#faces button{min-width:40px;padding:4px}
+#faces{gap:4px}
+#faces button{min-width:44px;padding:4px}
 #questions button{display:block;text-align:left;width:100%;margin:6px 0}
 #answer:not(:empty),#alerts{background:white;border-left:4px solid var(--accent);padding:12px 16px;margin:16px 0}
 #answer p,#alerts p{margin-top:6px}
-#answer a,#live a{display:inline-block;line-height:1.5;padding:10px 0;margin-right:12px}
+#answer a,#live a{display:inline-block;line-height:1.5;padding:10px 0;min-height:44px}
+#answer a+a{margin-left:12px}
 #referee{padding-top:16px}
 #field button[aria-pressed=true]{background:var(--muted)}
 </style>
-<header><button id=menu class=plain aria-label="Open navigation" aria-expanded=false><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button><span class=logo>Magical Combos</span><button hidden class=plain id=quick></button></header>
+<header><button id=menu class=plain aria-label="Open navigation" aria-controls="navigation" aria-expanded=false><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button><span class=logo>Magical Combos</span><button hidden class=plain id=quick></button></header>
 <div id=shade></div>
-<aside><div class=row><span class=logo>Magical Combos</span><button id=close class=plain aria-label="Close navigation"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><p>Magical Athlete</p>
-<nav><a href="#almanac"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></svg> Almanac</a><a href="#checker"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 22V3q4-2 8 0t8 0v11q-4 2-8 0t-8 0"/></svg> Check combos <span id=badge></span></a><a href="#live"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h5l3-8 4 16 2-8h4"/></svg> Live race</a><a href="#guide"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h14v18H5zM9 8h6M9 12h6M9 16h3"/></svg> Rules &amp; referee</a></nav>
+<aside id=navigation><div class=row><span class=logo>Magical Combos</span><button id=close class=plain aria-label="Close navigation"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><p>Magical Athlete</p>
+<nav aria-label="Main navigation"><a href="#almanac"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></svg> Almanac</a><a href="#checker"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 22V3q4-2 8 0t8 0v11q-4 2-8 0t-8 0"/></svg> Check combos <span id=badge></span></a><a href="#live"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h5l3-8 4 16 2-8h4"/></svg> Live race</a><a href="#guide"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h14v18H5zM9 8h6M9 12h6M9 16h3"/></svg> Rules &amp; referee</a></nav>
 <p>Unofficial field guide</p></aside>
 <dialog id=profile aria-labelledby=racerName><div class=row><button id=back class=plain>Back</button><button id=dismiss class=plain autofocus>Close <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id=bio></div><footer><button class=action id=selectRacer></button></footer></dialog>
 <main><h1 id=title></h1><p id=intro></p>
-<section id=lineup hidden><div class=row><label for=track>Track</label><select id=track aria-label="Race track"><option>Any track</option><option>Mild Mile</option><option>Wild Wilds</option><option>Twisty Twirl</option><option>Whirly World</option></select><button id=clear class=plain>Clear</button></div><a id=startRace href="#live">Start live race →</a></section>
+<section id=lineup hidden><div class=row><select id=track aria-label="Race track"><option>Any track</option><option>Mild Mile</option><option>Wild Wilds</option><option>Twisty Twirl</option><option>Whirly World</option></select><button id=clear class=plain>Clear</button><a id=startRace href="#live">Live race →</a></div></section>
 <section id=tray hidden aria-label="Selected lineup"><div class=trayBody>
 <div id=picks role=group aria-label="Selected racers. Scroll horizontally to see more."></div>
 <div class=row><span id=hint aria-live=polite></span><button id=review>Results</button></div>
@@ -1476,7 +1482,6 @@ function updateLineup(added=false){
  el('badge').textContent=chosen.size||''
  el('quick').hidden=!chosen.size||page==='checker'
  el('quick').textContent='Lineup ('+chosen.size+')'
- el('startRace').hidden=!chosen.size
  el('clear').disabled=!chosen.size
  el('hint').textContent=chosen.size+' selected'
  el('review').hidden=chosen.size<2
@@ -1765,7 +1770,14 @@ function drawer(open){
 el('menu').onclick=()=>drawer(true)
 for(const id of ['close','shade'])el(id).onclick=()=>drawer(false)
 document.onkeydown=e=>{if(e.key==='Escape'&&document.body.classList.contains('open'))drawer(false)}
-document.querySelector('nav').onclick=()=>{drawer(false);window.scrollTo(0,0)}
+document.querySelector('nav').onclick=e=>{
+ if(!e.target.closest('a'))return
+ if(document.body.classList.contains('open'))drawer(false)
+ window.scrollTo(0,0)
+}
+matchMedia('(max-width:800px)').addEventListener('change',e=>{
+ if(!e.matches&&document.body.classList.contains('open'))drawer(false)
+})
 // A wrapped header or large filter bar must not cover results at increased text sizes.
 const tray=el('tray')
 new ResizeObserver(()=>{
@@ -1777,6 +1789,7 @@ const stickyObserver=new ResizeObserver(()=>{
  const compact=header.offsetHeight+filters.offsetHeight+tray.offsetHeight<=innerHeight*.55
  header.style.position=filters.style.position=compact?'sticky':'static'
  filters.style.top=header.offsetHeight+'px'
+ document.documentElement.style.setProperty('--sticky',compact?header.offsetHeight+filters.offsetHeight+'px':'0px')
 })
 stickyObserver.observe(document.querySelector('header'))
 stickyObserver.observe(el('filters'))
