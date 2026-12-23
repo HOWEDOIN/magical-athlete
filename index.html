@@ -1,0 +1,594 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Race Notes • Magical Athlete</title>
+<style>*{box-sizing:border-box}body{margin:auto;max-width:1050px;background:#faf6ec;color:#172f32;font:16px/1.5 system-ui;padding:18px}h1,h2,h3,p{margin:0 0 .55em}h1{font-size:clamp(32px,6vw,60px);letter-spacing:-.055em;line-height:1.05}small,label{font:bold 12px system-ui;text-transform:uppercase;letter-spacing:1px}header{border-top:9px dashed;padding-top:18px}button,input,select,summary{font:inherit;border:1px solid;border-radius:10px;background:white;padding:10px;color:inherit;cursor:pointer;max-width:100%}summary{font-weight:bold;background:#ffdd75}input{cursor:text;flex:1;min-width:160px}nav{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}article,details[open]{background:white;border:1px solid #c9cdc6;border-radius:14px;padding:16px}article{display:flex;flex-direction:column}article button{margin-top:auto}button:hover,button[aria-pressed=true],#picks button{background:#173e40;color:white}#cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,292px),1fr));gap:12px}section{background:#d5efe6;padding:16px;border-radius:14px;margin:12px 0}b,a{color:#075a59}li{margin-bottom:8px}details h2{margin-top:18px}.warn{background:#ffdfca;padding:10px;border-radius:8px}small{color:#795125}#matches p{border-top:1px solid #aac5bc;padding-top:8px}</style>
+<header><small>Unofficial • Magical Athlete / CMYK • December 2026</small><h1>Race Notes</h1></header>
+<details><summary>Table rulings, 13 twists &amp; research sources</summary><h2>August 2026 • Table rulings</h2>
+<p>Applies to CMYK’s base game. The original English book disagrees on shared arrivals. Use <a href="https://iello.fr/athletes-de-compete-tatillon-repond-a-vos-questions/">IELLO FAQ 2.0, 28 August</a> for revised timing and individual rulings. Its 36 racer sections inform the profiles. I could verify the <a href="https://boardgamegeek.com/filepage/307679/how-to-play-magical-athlete">17 August file listing</a> but could not inspect that English PDF directly. This is a practical digest, not a page-by-page comparison.</p>
+<ol>
+<li>Finish the action before reactions. Apply prevention, replacement and movement modifiers as part of the action. Simultaneous effects go track first, active racer next, then clockwise. Fix teammate order at reveal. Recheck optional conditions when priority arrives.
+<li>Separate die face from distance. Combine modifiers into one move. Zero is stationary, negatives retreat. Rocket Scientist doubles before Coach adds. In Second Wind resolve competing move changes in turn order.
+<li>Decide rerolls before result reactions. Only the retained face matters. Reroll events still matter. Finish Dicemonger’s step before rolling again.
+<li>Warps cause stops and track effects without movement or passing. Arriving together creates no meeting between fellow arrivals. Check for anyone already there. Passing needs opposite sides at start and end of one move, in either direction.
+<li>Start counts, with no retreat beyond it. Normally crossing suffices. Finished or eliminated powers shut off unless expressly persistent. Standing replaces the next main move even on the current turn. Trips never interrupt movement or shut powers off.
+<li>A timed ability gets one use per timing window. “A racer” includes the owner. “Another” excludes them. New trigger events can repeat.
+<li>Same positions, states, scores and pending effects? Resolve one cycle and cut the repeat. Scoring, eliminations and durable progress change state. Second Wind ends an immobile race with remaining prizes unpaid. A sole remaining racer gets the next place.
+<li>Correct missed effects locally where feasible. For unresolved disputes use a roll-off. No official pairing ban found. A warning does not disqualify a racer.</ol>
+<h2>Second Wind • Twist index</h2>
+<p>Mix boxes in the order Mild Mile, Wild Wilds, Twisty Twirl, Whirly World. First passage through the twist draws once unless instructed otherwise. A whirl warps a landing racer to its other endpoint. These events require manual checks.</p>
+<ul>
+<li>Containment breach — run the monster from Start after each turn, eliminating racers it passes. Bite Mark takes that role if present, otherwise the monster cannot place.
+<li>Fans — resolve two more twists in sequence.
+<li>Bonkbugs — landing on either final approach space sends you back five. Watch Scoocher chains.
+<li>Mirror — reverse the race. Resolve racers on Start in turn order.
+<li>Conveyor — regroup one beyond Start by warp and add three to main moves.
+<li>Scrying pool — a main distance of six or more eliminates instead. Mole can decline the fixed six.
+<li>Curse wands — roll after each turn to skip that many players. Count departed racers too and roll per racer.
+<li>Piñata — seed vacant spaces beyond corner one with a point each. Collect on landing.
+<li>Fixed dice — roll once per player for future results. Stunner can still override.
+<li>Chicken — advance all tied trailers seven together.
+<li>Finale — replay the top two from corner two for both prizes. Setup powers apply again. Other racers keep side points.
+<li>Swap meet — simultaneously choose whether to replace your racer with a draw at the same position. Skip setup effects, retain eligibility for end effects.
+<li>Time imp — eliminate the triggerer and bring them back as an extra next race. Mush keeps accumulated powers.</ul>
+<h2>Evidence &amp; limits</h2>
+<p>Skills are condensed mechanics. Tips and matchup notes include deductions, especially across boxes. Use the linked books to adjudicate. The checker matches listed patterns only. It cannot see positions, turn order, twists or copied abilities. Add a copied power’s owner as a proxy when checking possible reactions. This will not model duplicate powers.</p>
+<p><a href="https://gamers-hq.de/media/pdf/g0/6d/14/How-to-play-MAGICAL-ATHLETE.pdf#page=21">Earlier English rules</a> · <a href="https://www.rulespal.com/magical-athlete-second-wind/rulebook">Second Wind rules transcription</a> · <a href="https://magicalathlete.org/racers/">Roster cross-check</a> · <a href="https://boardgamegeek.com/thread/3577490/scoocher-and-suckerfish-interaction-question">Wild scoring discussion</a></p></details>
+<section id="lineup"><h2>Check a lineup</h2><label>Track <select id=track><option>Any track</option><option>Mild Mile</option><option>Wild Wilds</option><option>Twisty Twirl</option><option>Whirly World</option></select></label>
+<nav id=picks></nav><div id=matches aria-live=polite></div><button id=clear>Clear lineup</button></section>
+<h2>Racer almanac</h2><p>Choose racers below. Matchup notes include strategy inferences. Open the sources above for rulings.</p>
+<nav><input id=query type=search placeholder="Search racers, skills or combos" aria-label="Search profiles"><select id=box aria-label="Box"><option>Both boxes</option><option>Base</option><option>Second Wind</option></select></nav><a href="#lineup" id=count style="display:block;position:sticky;top:0;background:#ffdd75;padding:10px;margin-bottom:10px;border-radius:8px"></a><div id=cards></div>
+<script>
+const roster=[
+ [
+  "Alchemist",
+  "On a main roll of 1 or 2 you may take 4 instead.",
+  "Keep the die face. A 1 still queues Skipper.",
+  "Inchworm",
+  "On a 1 the whole move disappears, including the replacement 4."
+ ],
+ [
+  "Baba Yaga",
+  "Trip opponents you land with or who land with you.",
+  "Group arrivals spare each other. A warp onto you still counts.",
+  "Duelist",
+  "A priority duel win can move Duelist away, but the pending trip follows."
+ ],
+ [
+  "Banana",
+  "Trip anyone crossing you in either direction.",
+  "Leaving your space or landing on it is safe.",
+  "Leaptoad",
+  "Jumping over Banana still crosses it."
+ ],
+ [
+  "Blimp",
+  "At turn start lock in +3 before corner two, otherwise −1 to the main move.",
+  "The corner itself is already slow. A late 1 can stall.",
+  "Gunk",
+  "After the corner a 1 becomes a backward step."
+ ],
+ [
+  "Centaur",
+  "Send each racer crossed back two, even when crossing backwards.",
+  "Process spaces in travel order. Victims on one space retreat together, never past Start.",
+  "Banana",
+  "A kick through Banana can trip the victim on the way back."
+ ],
+ [
+  "Cheerleader",
+  "Before the main move you may advance all last-place racers two together, then go one yourself.",
+  "If last, resolve your two steps and one step separately, checking each landing.",
+  "Romantic",
+  "Tied trailers arriving together do not trigger Romantic between themselves."
+ ],
+ [
+  "Coach",
+  "Add one to main movement for everyone on your space, yourself included.",
+  "You keep the bonus alone. It disappears with a cancelled move.",
+  "Rocket Scientist",
+  "Double the die first. A boosted 5 gives 11 with Coach."
+ ],
+ [
+  "Copycat",
+  "Continuously mirror a leader, choosing among ties. The original wins conflicts.",
+  "No pre-race effects. Losing Mastermind erases the prediction. With matching predictions the original claims second first.",
+  "Twin",
+  "Copy only Twin’s printed selection ability. Its window has passed."
+ ],
+ [
+  "Dicemonger",
+  "Offer each racer one main reroll per turn. When another accepts, advance one before they roll again.",
+  "Finish that step and its consequences before replacing the die.",
+  "Scoocher",
+  "Each use of the reroll power feeds a separate step."
+ ],
+ [
+  "Duelist",
+  "Challenge a space-mate to a roll-off. Higher goes two, ties favor you.",
+  "Start is eligible. Wait for the current action to end and check sharing again. Fresh encounters can mean more duels.",
+  "Romantic",
+  "On Romantic’s turn a two-step escape can remove the duel opportunity."
+ ],
+ [
+  "Egg",
+  "Before racing draw three candidates and adopt one power.",
+  "Keep your token. Resolve setup effects too. Check the chosen power against the field.",
+  "Sisyphus",
+  "If drawn and chosen, collect the four starting points too."
+ ],
+ [
+  "Flip Flop",
+  "Instead of rolling, exchange spaces with another racer by simultaneous warp.",
+  "Both destinations resolve. No passing or ride for Suckerfish.",
+  "M.O.U.T.H.",
+  "Send the predator to your old space with one remaining occupant to eliminate them."
+ ],
+ [
+  "Genius",
+  "Call your main die result before rolling. A correct prediction earns another turn after this one.",
+  "Only Genius repeats in team play.",
+  "Skipper",
+  "A correct 1 loses the extra turn to Skipper. Predict something else."
+ ],
+ [
+  "Gunk",
+  "Subtract one from every other racer’s main movement.",
+  "Copies stack. Zero is stationary and negatives retreat. The face is unchanged.",
+  "Scoocher",
+  "Each applied penalty feeds another step."
+ ],
+ [
+  "Hare",
+  "Add two to main moves, but skip yours when starting as sole leader.",
+  "A tie lets you run. Tripped and alone ahead, you cannot even stand up.",
+  "Kingtripper",
+  "Trip a lone Hare to keep it down until the pack catches up."
+ ],
+ [
+  "Heckler",
+  "Advance two when a racer ends a turn within one space of its starting position.",
+  "Check net displacement after all effects. Your own turn and recovery turns count.",
+  "Baba Yaga",
+  "Victims spending turns standing up can earn Heckler steps."
+ ],
+ [
+  "Huge Baby",
+  "Outside Start, displace anyone sharing your spot to just behind you.",
+  "Displacement counts as a stop but not movement. Landing on Banana and displacing it still trips you.",
+  "Scoocher",
+  "If displacement and the response restore the same state, do one cycle and stop."
+ ],
+ [
+  "Hypnotist",
+  "At turn start you may warp a racer onto you.",
+  "Pulling Baba Yaga trips you. Warps still cause landings.",
+  "M.O.U.T.H.",
+  "Summoning the predator while alone makes you its only meal."
+ ],
+ [
+  "Inchworm",
+  "Another racer’s kept main 1 cancels their entire main move and sends you one ahead.",
+  "Bonuses vanish with the move. Discarded ones do nothing.",
+  "Skipper",
+  "One kept 1 can both cancel movement and change who goes next."
+ ],
+ [
+  "Lackey",
+  "Advance two before another racer moves on a kept main 6.",
+  "Your own six never pays. Movement penalties do not erase a six.",
+  "Party Pooper",
+  "Forced rerolls remove the six before Lackey can profit."
+ ],
+ [
+  "Leaptoad",
+  "Count only empty spaces on every move, including retreats and forced moves.",
+  "A space vacated simultaneously is free. Jumping still passes racers.",
+  "Party Animal",
+  "From adjacent, jump over the host during the pull instead of joining the party."
+ ],
+ [
+  "Legs",
+  "Choose a main move of five instead of rolling. Modifiers still apply.",
+  "Avoid roll triggers or roll normally to dodge an unsafe landing.",
+  "Scoocher",
+  "Taking five activates the power. Rolling normally denies that step."
+ ],
+ [
+  "Lovable Loser",
+  "Score one at turn start if strictly last.",
+  "A recovery turn still scores. Ties pay nothing.",
+  "Cheerleader",
+  "A forced boost can take away the next solo-last bonus."
+ ],
+ [
+  "M.O.U.T.H.",
+  "Eliminate the sole other occupant when you land on them.",
+  "Someone joining you is safe. Simultaneous arrivals are safe from one another.",
+  "Party Animal",
+  "A shared pull cannot make one fellow arrival eat another."
+ ],
+ [
+  "Magician",
+  "Reroll the main die up to twice, keeping the final result.",
+  "Stop on a useful roll. There is no reverting.",
+  "Scoocher",
+  "Both rerolls pay Scoocher, even if the middle face is discarded."
+ ],
+ [
+  "Mastermind",
+  "At the start of your first turn predict first place. If right, take second and end the race.",
+  "Predict yourself to take both prizes. Elimination disables the prediction.",
+  "Doppelgängster",
+  "The intercepted first finisher is eliminated and cannot satisfy the prediction."
+ ],
+ [
+  "Party Animal",
+  "At turn start pull everyone one toward you simultaneously. Add one per other racer sharing your space to your main move.",
+  "At Start the crowd already counts. Check occupancy after the pull.",
+  "Huge Baby",
+  "Outside Start the host can lose the crowd bonus when the baby displaces guests."
+ ],
+ [
+  "Rocket Scientist",
+  "After rolling you may double the main die, then trip after moving.",
+  "A sprint across the finish makes the recovery cost irrelevant.",
+  "Stickler",
+  "Check exact distance before doubling. Overshooting cancels the whole move."
+ ],
+ [
+  "Romantic",
+  "Move two when a landing brings exactly two racers together.",
+  "You can be one of them. Separate encounters can repeat even while tripped.",
+  "Suckerfish",
+  "Rider and carrier arrive together. No Romantic trigger between them."
+ ],
+ [
+  "Scoocher",
+  "Advance one after each opposing power resolves.",
+  "Resolve a fresh chain before resuming pending effects. No once-per-turn cap.",
+  "Suckerfish",
+  "From a shared space, following feeds another step. Repeat by choice until interrupted. Carrier ranks first."
+ ],
+ [
+  "Sisyphus",
+  "Bank four before racing. Each kept main 6 replaces movement with a warp to Start and costs one point.",
+  "Keep paying from earlier earnings even after four losses. Floor zero. The reset still happens.",
+  "Dicemonger",
+  "Reroll the six before its consequences to protect the bank."
+ ],
+ [
+  "Skipper",
+  "Any kept main 1 makes you next after this turn resolves, skipping intervening racers.",
+  "Your own 1 repeats your turn. Multiple Skippers queue in normal priority order.",
+  "Magician",
+  "Only a final 1 changes turn order."
+ ],
+ [
+  "Stickler",
+  "Other racers need exact distance to finish on any move. Cancel overshoots entirely.",
+  "You can overshoot freely.",
+  "Duelist",
+  "One short of home, a two-step duel win goes nowhere."
+ ],
+ [
+  "Suckerfish",
+  "Choose to accompany a racer starting a move on your space. Stay for the whole move.",
+  "The carrier resolves first. On an arrow you can rejoin or wait for your own arrow.",
+  "Flip Flop",
+  "Swapping is a warp so there is no ride."
+ ],
+ [
+  "Third Wheel",
+  "At turn start you may warp to a space containing exactly two racers.",
+  "The warp still resolves the landing before your main move.",
+  "Baba Yaga",
+  "Joining a pair containing Baba trips you before the main phase."
+ ],
+ [
+  "Twin",
+  "Before racing adopt the power of an earlier first-place winner.",
+  "Keep your token and use setup effects too. Second place does not qualify.",
+  "Egg",
+  "A winning Egg gives a fresh selection from three, not the earlier selection."
+ ],
+ [
+  "Bite Mark",
+  "A main 1 or 2 permanently transforms you for this race. Eliminate racers you pass.",
+  "Switch pieces before moving. The triggering move is already dangerous.",
+  "<NULL>",
+  "Crossing the suppressor strips the attack immediately and spares it."
+ ],
+ [
+  "Blunderdog",
+  "Triple the main roll while last. Otherwise retreat the ordinary distance.",
+  "A second reversal restores forward motion.",
+  "Le Saboteur",
+  "A 3 while not last reverses the retreat into progress."
+ ],
+ [
+  "Cheatah",
+  "Secretly set a main die value. Move that far unless the player on your right guesses it.",
+  "Setting is not rolling. Avoid obvious exact finishes if predictable.",
+  "Inchworm",
+  "A chosen 1 bypasses the roll trap."
+ ],
+ [
+  "Critic",
+  "Once per turn you may force a racer ahead to reroll their main die.",
+  "Save the intervention for a result that matters. A tie with you is safe.",
+  "Icarus",
+  "Forcing a safe roll to be rerolled risks a fatal six but rerolling a six can save the leader."
+ ],
+ [
+  "Diva",
+  "At turn start swap with a leader if last, otherwise with a trailer. Choose among ties.",
+  "A simultaneous warp never puts the two partners together. A small lead can be a liability.",
+  "Suckerfish",
+  "Diva can escape a follower by swapping before moving."
+ ],
+ [
+  "Doppelgängster",
+  "Eliminate the would-be first finisher and acquire their power instead.",
+  "Even your own first is fatal. No outside-race abilities transfer.",
+  "Kraken",
+  "A previously spent mass warp is available again to the new owner."
+ ],
+ [
+  "Gloth",
+  "Main moves lose one. Finish the race on or before corner two for three points.",
+  "The corner counts. Watch forced moves near the boundary.",
+  "Spoilsport",
+  "Cancellation still pays a qualifying Gloth."
+ ],
+ [
+  "Hog Knight",
+  "Begin riding a hog worth +2 main movement. A racer landing there takes it.",
+  "The hog is equipment. It neither counts as a racer nor prevents trips.",
+  "Understudy",
+  "Copy the setup to create a second hog. One racer can ride both."
+ ],
+ [
+  "Hopfrog",
+  "End your turn exactly one behind any racer to take another turn.",
+  "A whole stack ahead works. Check the final position, even after recovery.",
+  "Gunk",
+  "A 1 can leave Hopfrog stationary behind the same target for another turn."
+ ],
+ [
+  "Hotel",
+  "Visitors landing on you pay you one point or trip if broke.",
+  "Change is allowed. Aim to occupy a popular destination.",
+  "Soulmate",
+  "Repeated warps onto a stationary Hotel can repeatedly charge the visitor."
+ ],
+ [
+  "Icarus",
+  "Add three to main movement. A main 6 eliminates you.",
+  "The die face is dangerous even if distance changes.",
+  "Party Pooper",
+  "Mandatory rerolls protect against keeping a fatal six."
+ ],
+ [
+  "Kingtripper",
+  "At turn start you may trip a leader of your choice.",
+  "Choose among ties. A front pack gives several targets.",
+  "Penguin",
+  "Tripping the leader can gift a doubled roll instead."
+ ],
+ [
+  "Kraken",
+  "Once per race at turn start you may warp every rival onto you and trip them.",
+  "The group arrives simultaneously. Save this for a stretched field.",
+  "Romantic",
+  "The incoming group cannot generate meetings with each other."
+ ],
+ [
+  "Le Saboteur",
+  "Other racers’ main rolls of 3 reverse movement, including modifiers.",
+  "A second reversal cancels the first. Nonmovement results stay intact.",
+  "Show-Off",
+  "A 3 anywhere reverses the entire successful total."
+ ],
+ [
+  "Magical Athlete",
+  "1 advances seven. 2 summons all last by warp. 3 warps you to a rival and trips everyone there. 4 advances four and repeats your turn. 5 sends all leaders back five. 6 advances six and trips those passed.",
+  "Tied trailers arrive together on 2. On 3 target a crowd.",
+  "Le Saboteur",
+  "The 3 is a warp, so there is no movement to reverse."
+ ],
+ [
+  "Mr. Dice Guy",
+  "Roll six dice and choose a repeated face for movement. Six distinct faces mean no move.",
+  "All faces count for roll triggers, including unused ones.",
+  "Le Saboteur",
+  "Even an unselected 3 can reverse the chosen move."
+ ],
+ [
+  "Mole",
+  "When nobody else is on or adjacent to you, you may take six as your main move without rolling.",
+  "Isolation gives control, but the six still counts as movement.",
+  "Lackey",
+  "A fixed six supplies no rolled six."
+ ],
+ [
+  "Mush",
+  "Each main 1 or 2 adds a drawn power before movement for the race.",
+  "Stack powers. Choose when incompatible. Outside-race effects do not apply. Copies lack your accumulated powers.",
+  "Switcharoo",
+  "A controller trade transfers the whole collection."
+ ],
+ [
+  "Nemesis",
+  "When another rolls for main movement you may roll too. Match to advance the same amount after them.",
+  "The target moves first, so check the newly occupied destination.",
+  "Stunner",
+  "If both rollers are other racers within the aura, forced ones can secure a match."
+ ],
+ [
+  "Nepo Baby",
+  "Set up at corner one.",
+  "You miss the Start crowd but begin exposed as a leader.",
+  "Kingtripper",
+  "An early trip can consume the head start."
+ ],
+ [
+  "<NULL>",
+  "Racers ahead lose powers and one main movement.",
+  "Suppression starts immediately on passing, but the penalty does not change a move underway.",
+  "Re-Runner",
+  "Outside-race returns survive suppression."
+ ],
+ [
+  "Overtaker",
+  "Add one to main movement per racer ahead.",
+  "Finished racers drop from the count. A packed field ahead is ideal.",
+  "Nepo Baby",
+  "The early starter supplies an immediate target from Start."
+ ],
+ [
+  "Party Pooper",
+  "Every six must be rolled again. Advance one per such reroll.",
+  "This applies outside main movement too.",
+  "Duelist",
+  "A duel can feed extra steps even between turns."
+ ],
+ [
+  "Penguin",
+  "Being passed trips you. When down, double your main roll and recover afterward instead of skipping.",
+  "Seek trips just before your turn.",
+  "The Hose",
+  "A spray from behind can prime the double."
+ ],
+ [
+  "Re-Runner",
+  "After the first appearance return as an extra racer in every subsequent race.",
+  "Race early for up to three returns. Fix order at reveal and finish each turn separately.",
+  "Understudy",
+  "Copying cannot inherit the between-race return."
+ ],
+ [
+  "Show-Off",
+  "Keep adding strictly increasing main rolls. An equal or lower follow-up loses all movement.",
+  "Make one move when done. Stop on six. From five only six improves the total.",
+  "Stunner",
+  "In the aura a second forced 1 busts the attempt."
+ ],
+ [
+  "Soulmate",
+  "Choose an opposing racer before racing. At turn start warp to them if within five.",
+  "The pull works backwards too. Pick a target likely to stay ahead.",
+  "Baba Yaga",
+  "A forced reunion can trip you before you roll."
+ ],
+ [
+  "Speed Demon",
+  "Add your player’s points to main movement. Starting a turn at least four clear eliminates you.",
+  "A large late score helps most if you finish in one burst.",
+  "Stickler",
+  "A large bonus may make exact finishing impossible by main move alone."
+ ],
+ [
+  "Spoilsport",
+  "At turn start if every rival is at least five ahead, cancel the race and score three.",
+  "Already claimed places stand. Return unused prizes.",
+  "Cheerleader",
+  "Boosting the trailer can close the gap below five before the check."
+ ],
+ [
+  "Stepdad",
+  "Give the racer on your left +2 main movement. Earn three if they win while your power is active.",
+  "Replace an eliminated beneficiary. Sit leftmost within your own team if possible.",
+  "Doppelgängster",
+  "An intercepted finish is elimination, so look for a new beneficiary."
+ ],
+ [
+  "Streaker",
+  "Earn one point for passing one or more racers during your main move.",
+  "One point per qualifying move regardless of crowd size.",
+  "Banana",
+  "Crossing the banana can score but costs a trip."
+ ],
+ [
+  "Stunner",
+  "All other racers within one space roll ones on every roll.",
+  "Your own rolls remain free. The aura includes your space.",
+  "Skipper",
+  "A nearby Skipper can take consecutive turns on forced ones until leaving range."
+ ],
+ [
+  "Switcharoo",
+  "At turn end you may trade control with a racer within one space.",
+  "Pick the target. Exchange cards while leaving pieces in place.",
+  "Speed Demon",
+  "Recalculate the bonus using the new controller’s score."
+ ],
+ [
+  "Tail",
+  "At turn start you may warp immediately behind the next racer ahead.",
+  "You still take a main move. The landing can trigger hazards.",
+  "Banana",
+  "Warping behind Banana can set up an unwanted crossing."
+ ],
+ [
+  "The Hose",
+  "Roll at turn end and trip every racer ahead within that distance.",
+  "Even the minimum reaches someone directly in front.",
+  "Stunner",
+  "A nearby Stunner forcing a 1 limits the spray."
+ ],
+ [
+  "Understudy",
+  "Before racing copy another entrant, even your teammate, including setup effects.",
+  "No after-race powers transfer. Check the copied power against the lineup.",
+  "Egg",
+  "Copying Egg gives a fresh choice before the race."
+ ]
+]
+const patterns=[...roster.map(([name,,,other,note])=>[name,other,note]),...[["Stunner","Skipper","Gunk","Possible turn lock · If Skipper starts in range, a forced 1 queues Skipper again and Gunk reduces movement to zero. With no other effects changing state, stop after one repeated cycle. How to resume the queue is not specifically ruled."],["Stunner","Hopfrog","Gunk","Possible turn lock · With a target one ahead and Stunner in range, a 1 reduced to zero can keep earning Hopfrog turns. Check for identical state before breaking the cycle."],["Stunner","Inchworm","Skipper","Watch the queue · Forced ones can cancel Skipper’s moves and repeat turns. Inchworm advances, so this is not a fixed loop while it progresses."],["Stunner","Genius","Predict 1 while in range for a repeat turn. Check range again each turn."],["Stunner","Genius","Skipper","Skipper overrides even a guaranteed correct prediction of 1."],["Stunner","Bite Mark","Starting in range can guarantee transformation on the first main roll."],["Stunner","Duelist","If both duelists are affected, the forced tie favors Duelist. Stunner itself still rolls normally."],["Stunner","Mush","Repeated forced ones can rapidly stack powers."],["Stunner","Inchworm","Nearby racers repeatedly feed Inchworm instead of moving. Watch for changing positions."],["Scoocher","Leaptoad","Count a separate step per occupied space skipped, not per occupant."],["Scoocher","Copycat","If Copycat mirrors a leading Scoocher, check after each step whether the lead changes. Reciprocal triggers may advance both. No guaranteed finish."],["Scoocher","Understudy","Copying Scoocher may let each activation feed the other once started. Progress toward the finish differs from a frozen loop."],["Scoocher","Suckerfish","Mastermind","Predict the carrier if a chain looks likely. A correct prediction can take second before the rider gets it."],["Suckerfish","Stickler","Check exact distance for every separate ride near the line."],["Gunk","Understudy","A copied penalty can turn a rolled 1 into backward movement."],["Copycat","Huge Baby","When copying creates contradictory occupancy rules the original has priority."],["Copycat","Mastermind","Losing the copied power erases the prediction. The original wins an identical successful call."],["Mastermind","Scoocher","A busy lineup can favor a Scoocher prediction, but a finish before your first turn leaves no prediction."],["Magician","Inchworm","A rerolled 1 never cancels the move."],["Gunk","Lackey","A 6 reduced to five spaces still pays Lackey."],["Sisyphus","Party Pooper","Mandatory rerolls can protect all four starting points."],["Sisyphus","Gunk","A reduced six still sends Sisyphus home."],["Hypnotist","Baba Yaga","Pulling Baba onto yourself trips you before main movement."],["Huge Baby","Banana","Displacing Banana on landing still trips Huge Baby."],["Hare","Stickler","With two or fewer remaining, the ordinary +2 can block every unmodified roll."],["Party Animal","Scoocher","Resolve the group effect before reactions. Do not count each pulled racer as a separate use by default."],["Doppelgängster","Speed Demon","A huge early sprint can hand the bonus power to the interceptor."],["Party Pooper","Show-Off","A mandatory reroll makes six unavailable as a kept result."],["Mr. Dice Guy","Stunner","In range all six dice become ones. Multiple roll triggers may need table clarification."],["Stunner","Show-Off","Gunk","Stopping at one or busting can leave the racer stationary. Check for other moves before declaring a deadlock."]]]
+const chosen=new Set()
+function check(names,track){
+ const hits=patterns.filter(row=>row.slice(0,-1).every(n=>names.has(n)))
+ if(names.has('Scoocher')&&names.has('Suckerfish')&&['Any track','Wild Wilds'].includes(track))hits.unshift(['Wild Wilds','Community report · Repeated scoring near the backward arrow may be possible. Verify both landings and choices. Agree on a scoring cap before racing if desired. This is a house rule.'])
+ return hits.sort((a,b)=>Number(/Possible turn lock/.test(b.at(-1)))-Number(/Possible turn lock/.test(a.at(-1))))
+}
+const el=id=>document.getElementById(id)
+function add(parent,tag,value){
+ const node=document.createElement(tag)
+ node.textContent=value
+ parent.append(node)
+ return node
+}
+function toggle(n){if(chosen.has(n))chosen.delete(n);else chosen.add(n);render()}
+function render(){
+ const picks=el('picks'),matches=el('matches'),cards=el('cards')
+ picks.replaceChildren();matches.replaceChildren();cards.replaceChildren()
+ for(const n of chosen)add(picks,'button',n+' ×').onclick=()=>toggle(n)
+ const hits=check(chosen,el('track').value)
+ if(!hits.length)add(matches,'p',chosen.size<2?'Add two or more racers to check their interactions.':'No listed match. Unreviewed interactions may still occur.')
+ for(const row of hits){
+ const p=add(matches,'p','')
+ add(p,'b',row.slice(0,-1).join(' + ')+' — ')
+ p.append(row.at(-1))
+ if(/Possible turn lock|Community report|Repeat by choice|one cycle/.test(row.at(-1)))p.className='warn'
+ }
+ if([...chosen].some(n=>['Egg','Twin','Mush','Copycat','Understudy','Doppelgängster'].includes(n)))add(matches,'p','Check acquired powers separately when revealed.')
+ const q=el('query').value.trim().toLowerCase()
+ roster.forEach((row,i)=>{
+ const [name,skill,tip,other,note]=row,box=i<36?'Base':'Second Wind'
+ if((el('box').selectedIndex&&el('box').value!==box)||!row.join(' ').toLowerCase().includes(q))return
+ const card=add(cards,'article','')
+ add(card,'small',box)
+ add(card,'h3',name)
+ add(card,'p',skill)
+ add(card,'b','Hidden talent / timing')
+ add(card,'p',tip)
+ add(card,'b','With '+other)
+ add(card,'p',note)
+ const btn=add(card,'button',(chosen.has(name)?'Remove ':'+ Add ')+name)
+ btn.setAttribute('aria-pressed',chosen.has(name))
+ btn.onclick=()=>{toggle(name);cards.querySelectorAll('button')[Array.from(cards.children).findIndex(c=>c.querySelector('h3').textContent===name)]?.focus({preventScroll:true})}
+ })
+ el('count').textContent=cards.childElementCount+' of 72 profiles · '+chosen.size+' selected · '+hits.length+' notes ↑'
+}
+el('clear').onclick=()=>{chosen.clear();render()}
+for(const id of ['track','query','box'])el(id).oninput=render
+render()
+</script></html>
