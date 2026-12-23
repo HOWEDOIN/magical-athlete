@@ -848,6 +848,9 @@ function verdict(rows){
  if(kinds.includes('loop'))return 'No automatic win. Stop the loop after one cycle.'
  return 'No guaranteed win found'
 }
+function matchupCount(){
+ return hits.length+' matchup note'+(hits.length===1?'':'s')
+}
 function updateLineup(added=false){
  el('tray').hidden=page!=='checker'||!chosen.size
  const picks=el('picks')
@@ -871,11 +874,9 @@ function updateLineup(added=false){
  el('quick').hidden=!chosen.size||page==='checker'
  el('quick').textContent='Lineup ('+chosen.size+')'
  el('clear').disabled=!chosen.size
- const count=specialCount(hits)
  el('hint').textContent=chosen.size+' selected'
  el('review').hidden=chosen.size<2
- el('review').textContent=count+' special combo'+(count===1?'':'s')+' →'
- el('review').setAttribute('aria-label',el('review').textContent+' Review all '+hits.length+' matchup notes')
+ el('review').textContent=matchupCount()+' →'
  el('review').setAttribute('aria-live','polite')
 }
 function toggle(name){
@@ -936,7 +937,7 @@ function drawSheet(){
  sync()
  }else{
  const count=specialCount(hits)
- add(bio,'p',count+' special combo'+(count===1?'':'s')+' · '+hits.length+' matchup note'+(hits.length===1?'':'s'))
+ add(bio,'p',count+' special combo'+(count===1?'':'s')+' · '+matchupCount())
  add(bio,'p',verdict(hits)).className='verdict'
  if(hits.length){
  if(hits.some(row=>call(row)[0]==='lock'))add(bio,'p','Agree on how to stop a repeating turn before you race.')
