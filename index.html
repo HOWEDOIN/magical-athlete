@@ -1,4 +1,4 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Race Notes • Magical Athlete</title>
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name="description" content="Explore all 72 Magical Athlete and Second Wind racers, check lineup combinations and look up tricky race rules."><title>Race Notes • Magical Athlete</title>
 <style>
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -7,17 +7,17 @@ button,select,input,nav a,#jump{font:inherit;font-weight:700;color:inherit;backg
 input{font-weight:500;min-width:0;flex:1}
 button:active{transform:translateY(2px)}
 aside{position:fixed;inset:0 auto 0 0;width:min(255px,89vw);background:#cbb5ff;border-right:var(--edge);padding:25px 17px;z-index:5;overflow:auto}
-.logo,h1,h3{font-family:'Arial Rounded MT Bold','Arial Black',system-ui;font-weight:1000;letter-spacing:-.05em;line-height:1.05}
+.logo,h1,h3,article h2{font-family:'Arial Rounded MT Bold','Arial Black',system-ui;font-weight:1000;letter-spacing:-.05em;line-height:1.05}
 .logo{font-size:35px;font-style:italic}
 small,b{font-size:12px;font-weight:850;text-transform:uppercase;letter-spacing:.07em}
 nav{display:grid;gap:14px;margin:26px 0}
 nav a{background:transparent;border-color:transparent}
 nav a[aria-current],#jump{background:var(--gold);border:var(--edge);box-shadow:3px 3px var(--ink)}
-nav a:hover,button:hover{background:#ffe29b}
+button,a{-webkit-tap-highlight-color:transparent}
 main{margin-left:255px;padding:26px clamp(16px,4vw,64px) 96px;max-width:1550px}
 img{width:100%;display:block;max-height:230px;object-fit:contain;background:#ffbd00;border:var(--edge);border-radius:22px}
 h1{font-size:clamp(32px,4.5vw,60px);margin:24px 0 14px}
-h3{font-size:26px;margin:7px 0 14px}
+h3,article h2{font-size:26px;margin:7px 0 14px}
 p{margin:0 0 14px}
 .row,#picks{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 #track{margin-right:auto}
@@ -69,10 +69,10 @@ article .profile+button{margin:0}
 
 /* Race bibs stay the same color and number when the list is filtered. */
 article{position:relative;padding-top:19px;display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto 1fr auto;gap:0 8px;align-items:start}
-article small,article h3,article p{grid-column:1/-1}
+article small,article h2,article p{grid-column:1/-1}
 article small{display:flex;align-items:center;gap:10px}
 .bib{font:italic 900 16px/1 system-ui;background:var(--tone);border:var(--edge);padding:4px 9px;border-radius:7px;transform:rotate(-5deg);box-shadow:1px 2px var(--ink);letter-spacing:0}
-article h3{margin:12px 0 9px}
+article h2{margin:12px 0 9px}
 article .profile{margin:0;background:var(--ink);color:white}
 article .profile+button{font-size:22px;line-height:1;width:48px;padding:0}
 article:has([aria-pressed=true]){box-shadow:3px 4px var(--ink),inset 0 0 0 4px var(--tone)}
@@ -87,7 +87,8 @@ article button[aria-pressed=true]{color:var(--ink);background:var(--gold)}
 #bio small{display:flex;align-items:center;gap:12px}
 #matches b{display:block;margin-bottom:5px}
 main img{aspect-ratio:3/1}
-@media(hover:hover){
+@media(hover:hover) and (pointer:fine){
+ nav a:hover,button:hover{background:#ffe29b}
  article:hover{transform:translateY(-3px);box-shadow:4px 7px var(--ink)}
  article:hover .bib{transform:rotate(5deg)}
  article .profile:hover{background:#553388}
@@ -771,11 +772,11 @@ function render(){
  const card=combo?cards:add(cards,'article','')
  if(!combo){
  labelRacer(card,i,box)
- add(card,'h3',name)
+ add(card,'h2',name)
  add(card,'p',skill)
  const profile=add(card,'button','View full profile →')
  profile.className='profile'
- profile.setAttribute('aria-label','View full profile for '+name)
+ profile.setAttribute('aria-label','View full profile → '+name)
  profile.onclick=()=>showProfile(row,box)
  }
  const btn=add(card,'button','')
