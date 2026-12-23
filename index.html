@@ -25,8 +25,6 @@ p{margin:0 0 14px}
 #cards.grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,145px),1fr));gap:9px}
 article,#lineup{background:white;border:var(--edge);box-shadow:3px 4px var(--ink);border-radius:18px;padding:18px;display:flex;flex-direction:column}
 article{background:linear-gradient(var(--tone) 0 7px,#fff 7px)}
-article:nth-child(odd){--tone:#ff8778}
-article:nth-child(even){--tone:#80dcc6}
 article button{margin-top:auto;background:var(--tone)}
 b{color:#61429d}
 #picks button,button[aria-pressed=true]{background:var(--ink);color:white}
@@ -68,6 +66,47 @@ dialog section{background:white;border:var(--edge);border-radius:12px;padding:12
 dialog section p{margin:6px 0 0}
 article .profile{background:#fff8e8;margin:auto 0 8px}
 article .profile+button{margin:0}
+
+/* Race bibs stay the same color and number when the list is filtered. */
+article{position:relative;padding-top:19px;display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto 1fr auto;gap:0 8px;align-items:start}
+article small,article h3,article p{grid-column:1/-1}
+article small{display:flex;align-items:center;gap:10px}
+.bib{font:italic 900 16px/1 system-ui;background:var(--tone);border:var(--edge);padding:4px 9px;border-radius:7px;transform:rotate(-5deg);box-shadow:1px 2px var(--ink);letter-spacing:0}
+article h3{margin:12px 0 9px}
+article .profile{margin:0;background:var(--ink);color:white}
+article .profile+button{font-size:22px;line-height:1;width:48px;padding:0}
+article:has([aria-pressed=true]){box-shadow:3px 4px var(--ink),inset 0 0 0 4px var(--tone)}
+article button[aria-pressed=true]{color:var(--ink);background:var(--gold)}
+:focus-visible{outline:3px solid #6334cd;outline-offset:3px}
+#filters input{border-radius:24px;padding-left:16px}
+#filters input:focus{background:#fffdf7}
+#jump{border-radius:24px;max-width:calc(100% - 32px)}
+#jump:before{content:"";display:inline-block;width:18px;height:12px;margin-right:9px;background:repeating-conic-gradient(var(--ink) 0 25%,white 0 50%) 0/12px 12px;transform:skew(-10deg)}
+#cards button{scroll-margin-block:140px 90px}
+#bio{padding-top:6px}
+#bio small{display:flex;align-items:center;gap:12px}
+#matches b{display:block;margin-bottom:5px}
+main img{aspect-ratio:3/1}
+@media(hover:hover){
+ article:hover{transform:translateY(-3px);box-shadow:4px 7px var(--ink)}
+ article:hover .bib{transform:rotate(5deg)}
+ article .profile:hover{background:#553388}
+ nav a:hover{transform:translateX(4px)}
+}
+@media(prefers-reduced-motion:no-preference){
+ article,button,.bib,nav a{transition:transform .16s ease-out,background-color .14s}
+ button:active{transform:scale(.97)}
+ .open aside{animation:slide .2s ease-out}
+ dialog[open]{animation:pop .25s cubic-bezier(.2,.9,.3,1.22)}
+ dialog[open]::backdrop,.open #shade{animation:fade .18s ease-out}
+ @keyframes slide{from{transform:translateX(-100%)}}
+ @keyframes pop{from{opacity:0;transform:translateY(14px) scale(.95)}}
+ @keyframes fade{from{opacity:0}}
+}
+@media(prefers-reduced-motion:reduce){
+ article:hover,nav a:hover,button:active{transform:none}
+ article:hover .bib{transform:rotate(-5deg)}
+}
 </style>
 <header><button id=menu aria-label="Open navigation" aria-expanded=false>☰</button><span class=logo>Race Notes</span></header>
 <div id=shade></div>
@@ -645,11 +684,17 @@ function add(parent,tag,value){
  parent.append(node)
  return node
 }
+function labelRacer(parent,i,box){
+ const label=add(parent,'small','')
+ parent.style.setProperty('--tone',['#ff9786','#82e0cd','#ceb4ff','#ffce54'][i%4])
+ add(label,'span',String(i+1).padStart(2,'0')).className='bib'
+ label.append(box)
+}
 function showProfile(row,box){
  const [name,skill,tip]=row
  const bio=el('bio'),dialog=el('profile'),select=el('selectRacer')
  bio.replaceChildren()
- add(bio,'small',box)
+ labelRacer(bio,roster.indexOf(row),box)
  add(bio,'h3',name).id='racerName'
  add(bio,'b','Skill')
  add(bio,'p',skill)
@@ -674,20 +719,49 @@ function showProfile(row,box){
  dialog.scrollTop=0
 }
 el('dismiss').onclick=()=>el('profile').close()
-function toggle(n){if(chosen.has(n))chosen.delete(n);else chosen.add(n);render()}
-function render(){
- const picks=el('picks'),matches=el('matches'),cards=el('cards')
- picks.replaceChildren();matches.replaceChildren();cards.replaceChildren()
+const motion=matchMedia('(prefers-reduced-motion: no-preference)')
+function pulse(node){
+ if(motion.matches)node.animate([{transform:'scale(.94)'},{transform:'scale(1.035)'},{transform:'scale(1)'}],{duration:230})
+}
+function syncButton(btn,name){
+ const selected=chosen.has(name)
+ btn.textContent=location.hash==='#checker'?(selected?'✓ ':'')+name:selected?'✓':'＋'
+ btn.setAttribute('aria-pressed',selected)
+ btn.setAttribute('aria-label',name+' in lineup')
+}
+function toggle(n){
+ const btn=el('racer-'+roster.findIndex(row=>row[0]===n))
+ const anchor=btn && btn.matches(':focus,:active') && location.hash==='#checker' ? btn.getBoundingClientRect().top : null
+ if(chosen.has(n))chosen.delete(n)
+ else chosen.add(n)
+ if(btn)syncButton(btn,n)
+ updateLineup()
+ if(anchor!==null)window.scrollBy(0,btn.getBoundingClientRect().top-anchor)
+ if(btn)pulse(btn)
+ if(chosen.size)pulse(el('jump'))
+}
+function updateLineup(){
+ const combo=location.hash==='#checker'
+ const picks=el('picks'),matches=el('matches')
+ picks.replaceChildren();matches.replaceChildren()
  for(const n of chosen)add(picks,'button',n+' ×').onclick=()=>toggle(n)
  const hits=check(chosen,el('track').value)
  if(!hits.length)add(matches,'p',chosen.size<2?'Add two or more racers to check their interactions.':'No listed match. Unreviewed interactions may still occur.')
  for(const row of hits){
  const p=add(matches,'p','')
- add(p,'b',row.slice(0,-1).join(' + ')+' — ')
+ add(p,'b',row.slice(0,-1).join(' + '))
  p.append((scenarios.includes(row)?'Worked example · ':'')+row.at(-1))
  if(/Possible turn lock|Community report|Repeat by choice|one cycle/.test(row.at(-1)))p.className='warn'
  }
  if([...chosen].some(n=>['Egg','Twin','Mush','Copycat','Understudy','Doppelgängster'].includes(n)))add(matches,'p','Check acquired powers separately when revealed.')
+ const jump=el('jump')
+ jump.hidden=!chosen.size
+ jump.href=combo?'#results':'#checker'
+ jump.textContent=combo?'↑ Lineup ('+chosen.size+') · '+hits.length+' notes':'Check lineup ('+chosen.size+') →'
+}
+function render(){
+ const cards=el('cards')
+ cards.replaceChildren()
  const combo=location.hash==='#checker'
  cards.className=combo?'grid':''
  const q=el('query').value.trim().toLowerCase()
@@ -696,7 +770,7 @@ function render(){
  if((el('box').selectedIndex&&el('box').value!==box)||!(combo?name:row.join(' ')).toLowerCase().includes(q))return
  const card=combo?cards:add(cards,'article','')
  if(!combo){
- add(card,'small',box)
+ labelRacer(card,i,box)
  add(card,'h3',name)
  add(card,'p',skill)
  const profile=add(card,'button','View full profile →')
@@ -704,20 +778,13 @@ function render(){
  profile.setAttribute('aria-label','View full profile for '+name)
  profile.onclick=()=>showProfile(row,box)
  }
- const btn=add(card,'button',combo?(chosen.has(name)?'✓ ':'')+name:chosen.has(name)?'✓ In lineup':'＋ Add to lineup')
- btn.setAttribute('aria-pressed',chosen.has(name))
- btn.onclick=()=>{
- const index=[...cards.querySelectorAll('button')].indexOf(btn)
- toggle(name)
- cards.querySelectorAll('button')[index]?.focus({preventScroll:true})
- }
+ const btn=add(card,'button','')
+ btn.id='racer-'+i
+ syncButton(btn,name)
+ btn.onclick=()=>{btn.focus({preventScroll:true});toggle(name)}
  })
  const n=cards.childElementCount
  el('count').textContent=n?n+' racers • '+(combo?'Tap to select':'Skills, tips & combos'):'No results. Try another name or box.'
- const jump=el('jump')
- jump.hidden=!chosen.size
- jump.href=combo?'#results':'#checker'
- jump.textContent=combo?'↑ Lineup ('+chosen.size+') · '+hits.length+' notes':'Check lineup ('+chosen.size+') →'
 }
 function drawer(open){
  document.body.classList.toggle('open',open)
@@ -745,12 +812,14 @@ function route(){
  el('query').placeholder=checker?'Find a racer':'Racer or skill'
  el('box').selectedIndex=0
  render()
+ updateLineup()
  window.scrollTo(0,0)
 }
 el('jump').onclick=e=>{if(location.hash==='#checker'){e.preventDefault();el('lineup').scrollIntoView()}}
 document.querySelector('nav').onclick=()=>{drawer(false);window.scrollTo(0,0)}
 window.onhashchange=route
-el('clear').onclick=()=>{chosen.clear();render()}
-for(const id of ['track','query','box'])el(id).oninput=render
+el('clear').onclick=()=>{chosen.clear();render();updateLineup()}
+el('track').oninput=updateLineup
+for(const id of ['query','box'])el(id).oninput=render
 route()
 </script></html>
