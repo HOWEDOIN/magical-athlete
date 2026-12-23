@@ -10,7 +10,7 @@ body{overflow-wrap:anywhere;margin:0;background:var(--bg);color:var(--ink);font:
 [hidden]{display:none!important}
 h1,h2,h3,p{margin:0}
 h1,.logo,#racerName{font:400 2.25rem/1.12 Bowlby,sans-serif;letter-spacing:-.02em}
-h1{margin:24px 0 8px}
+h1{margin:0 0 6px}
 h2{font-size:1.3125rem}
 small,.label{display:block;text-transform:uppercase;font-size:.875rem;font-weight:700;letter-spacing:.07em;color:var(--muted)}
 a{color:#194c83}
@@ -35,15 +35,17 @@ aside .row,aside p{padding:0 18px}
 .note details{border:0;padding:0;color:var(--muted);font-size:1rem}
 .note summary{padding:8px 0}
 .caveat{margin-top:16px;color:var(--muted);font-size:.875rem}
-#hint{font-weight:700;color:var(--ink)}
+
 aside p{font-size:.875rem;color:var(--muted)}
 nav{margin:32px 0}
 nav a{border-left:5px solid transparent;color:var(--ink);padding:14px 12px;font-weight:bold;text-decoration:none}
 nav a[aria-current]{border-color:var(--accent);color:var(--accent);background:#fff2ee}
 #quick{margin-left:auto;color:var(--accent);font-size:1rem}
 #badge{margin-left:auto}
-main{margin-left:216px;padding:28px clamp(20px,4vw,64px) 60px;max-width:1080px}
-#intro,#count,#hint{color:var(--muted)}
+body{--gutter:clamp(24px,3vw,48px);--rail:216px;padding-left:var(--rail)}
+main{margin:auto;padding:32px var(--gutter) calc(32px + var(--tray,0px));max-width:1080px}
+html{scroll-padding-bottom:calc(12px + var(--tray,0px))}
+#intro,#count{color:var(--muted)}
 #filters{position:sticky;top:0;padding-top:14px;background:var(--bg);z-index:1}
 .search{padding-left:14px;background:white;border:var(--line);border-radius:10px;color:var(--muted)}
 .search input{flex:1;min-width:0;border:none;min-height:48px;color:var(--ink);padding-left:0}
@@ -63,13 +65,21 @@ input::placeholder{color:var(--muted)}
 #cards.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(9rem,100%),1fr));gap:8px;background:none;overflow:visible}
 .grid button{min-height:48px;overflow-wrap:anywhere;padding:6px}
 .grid [aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
-#lineup{margin-top:20px;padding:8px 16px 14px;border-left:5px solid var(--accent);background:white}
-#track{margin-right:auto;min-width:min(9rem,100%)}
-#picks{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+#lineup{margin-top:14px}
+#track{min-width:min(9rem,100%);flex:1}
+#tray{position:fixed;z-index:2;inset:auto 0 0 var(--rail);background:white;border-top:var(--line);box-shadow:0 -4px 16px #18243b0d;padding-bottom:env(safe-area-inset-bottom)}
+.trayBody{max-width:1080px;margin:auto;padding:8px var(--gutter);display:grid;gap:6px}
+#picks{display:flex;gap:8px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;min-width:0}
+#picks button{flex:none;white-space:nowrap;max-width:none}
+#tray .row{flex-wrap:wrap;gap:4px 12px}
+#clear:not(:disabled){color:var(--accent)}
+#hint{font-size:.94rem;font-weight:700}
+#review{margin-left:auto;border:none;background:var(--ink);color:white}
+
+@media(min-width:1100px){.trayBody{grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center}}
 #picks button{background:#eef1f6;border:0;padding:5px 10px}
 .action{justify-content:center;background:var(--accent);color:white;border:0;width:100%;min-height:48px}
-#review{background:var(--ink)}
-#hint{font-size:1rem;margin:6px 0}
+
 dialog{width:min(560px,94vw);max-height:90dvh;padding:0;border:0;border-radius:12px;color:inherit}
 dialog::backdrop,#shade{background:#18243b80}
 body:has(dialog[open]),body.open{overflow:hidden}
@@ -96,14 +106,15 @@ details p{margin:6px 0 12px}
  aside{display:none;width:min(84vw,280px);padding-top:8px}
  .open aside,.open #shade{display:block}
  #shade{position:fixed;inset:0;z-index:3}
- main{margin:0;padding:16px 16px 48px}
+ body{--rail:0px;--gutter:16px}
+ main{padding-top:20px}
  #filters{top:3.5rem;padding-top:8px}
  #tabs{gap:14px;font-size:1rem}
  #cards.grid{grid-template-columns:repeat(auto-fill,minmax(min(8rem,100%),1fr))}
- #lineup{padding:8px 10px}
+
  #lineup .row{gap:6px}
  #track{padding:6px}
- h1{font-size:1.6875rem;margin-top:16px}
+ h1{font-size:1.6875rem}
  header .logo{font-size:1.125rem}
  #racerName{font-size:1.5rem}
  dialog{margin:auto 0 0;max-height:94dvh;width:100%;max-width:100%;border-radius:14px 14px 0 0}
@@ -130,7 +141,11 @@ header,#tabs,#lineup .row,dialog .row{flex-wrap:wrap}
 <p>Unofficial field guide</p></aside>
 <dialog id=profile aria-labelledby=racerName><div class=row><button id=back class=plain>Back</button><button id=dismiss class=plain autofocus>Close <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id=bio></div><footer><button class=action id=selectRacer></button></footer></dialog>
 <main><h1 id=title></h1><p id=intro></p>
-<section id=lineup hidden><div class=row><label for=track>Track</label><select id=track aria-label="Race track"><option>Any track</option><option>Mild Mile</option><option>Wild Wilds</option><option>Twisty Twirl</option><option>Whirly World</option></select><button id=clear class=plain>Clear</button></div><div id=picks></div><p id=hint aria-live=polite></p><button class=action id=review>Review results</button></section>
+<section id=lineup hidden><div class=row><label for=track>Track</label><select id=track aria-label="Race track"><option>Any track</option><option>Mild Mile</option><option>Wild Wilds</option><option>Twisty Twirl</option><option>Whirly World</option></select><button id=clear class=plain>Clear</button></div></section>
+<section id=tray hidden aria-label="Selected lineup"><div class=trayBody>
+<div id=picks role=group aria-label="Selected racers. Scroll horizontally to see more."></div>
+<div class=row><span id=hint aria-live=polite></span><button id=review>Results</button></div>
+</div></section>
 <div id=filters><label class=search><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6"/></svg><input type=search id=query aria-label="Search"></label>
 <div id=tabs><button>All</button><button>Original</button><button>Second Wind</button></div></div>
 <p id=count></p><div id=cards></div>
@@ -678,6 +693,15 @@ const scenarios=[
 ]
 patterns.push(...scenarios)
 const chosen=new Set()
+function specialCount(rows){
+ const groups=new Set()
+ for(const row of rows){
+  if(!['lock','finish','chain','score','loop'].includes(call(row)[0]))continue
+  const names=row[0]==='Wild Wilds'?['Scoocher','Suckerfish']:row.slice(0,-1)
+  groups.add(names.sort().join('|'))
+ }
+ return groups.size
+}
 function check(names,track){
  const hits=patterns.filter(row=>row.slice(0,-1).every(n=>names.has(n)))
  if(names.has('Scoocher')&&names.has('Suckerfish')&&['Any track','Wild Wilds'].includes(track))hits.unshift(['Wild Wilds','Community report · Repeated scoring near the backward arrow may be possible. Verify both landings and choices. Agree on a scoring cap before racing if desired. This is a house rule.'])
@@ -824,28 +848,40 @@ function verdict(rows){
  if(kinds.includes('loop'))return 'No automatic win. Stop the loop after one cycle.'
  return 'No guaranteed win found'
 }
-function updateLineup(){
+function updateLineup(added=false){
+ el('tray').hidden=page!=='checker'||!chosen.size
  const picks=el('picks')
+ const offset=picks.scrollLeft
  picks.replaceChildren()
  for(const n of chosen){
  const btn=add(picks,'button',n+' ×')
  btn.setAttribute('aria-label','Remove '+n)
- btn.onclick=()=>{toggle(n);render();(picks.firstChild||el('query')).focus({preventScroll:true})}
+ btn.onclick=()=>{
+ const i=[...picks.children].indexOf(btn)
+ toggle(n);render()
+ const next=picks.children[i]||picks.lastChild||el('query')
+ next.focus({preventScroll:true})
+ next.scrollIntoView({block:'nearest',inline:'nearest'})
  }
+ }
+ picks.scrollLeft=added?picks.scrollWidth:offset
  hits=check(chosen,el('track').value)
 
  el('badge').textContent=chosen.size||''
- el('quick').hidden=!chosen.size
+ el('quick').hidden=!chosen.size||page==='checker'
  el('quick').textContent='Lineup ('+chosen.size+')'
  el('clear').disabled=!chosen.size
- el('hint').textContent=chosen.size<2?'Select two or more racers.':verdict(hits)
+ const count=specialCount(hits)
+ el('hint').textContent=chosen.size+' selected'
  el('review').hidden=chosen.size<2
- el('review').textContent=hits.length?'Review '+hits.length+(hits.length===1?' matchup':' matchups')+' →':'No listed match · See limits'
+ el('review').textContent=count+' special combo'+(count===1?'':'s')+' →'
+ el('review').setAttribute('aria-label',el('review').textContent+' Review all '+hits.length+' matchup notes')
+ el('review').setAttribute('aria-live','polite')
 }
 function toggle(name){
  if(chosen.has(name))chosen.delete(name)
  else chosen.add(name)
- updateLineup()
+ updateLineup(chosen.has(name))
 }
 function showNotes(rows,current){
  const sorted=[...rows].sort((a,b)=>order.indexOf(call(a)[0])-order.indexOf(call(b)[0]))
@@ -899,12 +935,15 @@ function drawSheet(){
  select.onclick=()=>{toggle(name);sync();if(page==='checker')render()}
  sync()
  }else{
+ const count=specialCount(hits)
+ add(bio,'p',count+' special combo'+(count===1?'':'s')+' · '+hits.length+' matchup note'+(hits.length===1?'':'s'))
  add(bio,'p',verdict(hits)).className='verdict'
  if(hits.length){
  if(hits.some(row=>call(row)[0]==='lock'))add(bio,'p','Agree on how to stop a repeating turn before you race.')
  else if(hits.some(row=>row[0]==='Scoocher'&&row[1]==='Suckerfish'&&row.length===3))add(bio,'p','If you want to avoid a race that could end in one turn, swap out Scoocher or Suckerfish.')
  showNotes(hits)
  }else add(bio,'p','We haven’t documented this combination. That leaves the outcome open.')
+ add(bio,'p','Special combos count distinct groups that can cause a quick finish, a chain, a loop, stalled turns or a scoring dispute.').className='caveat'
  add(bio,'p','Only listed interactions are checked. Positions, turn order, twists and copied powers can change the outcome.').className='caveat'
  }
  if(!dialog.open)dialog.showModal()
@@ -913,12 +952,9 @@ function drawSheet(){
 }
 el('back').onclick=()=>{historyStack.pop();drawSheet()}
 el('dismiss').onclick=()=>dialog.close()
-el('quick').onclick=()=>{
- if(page==='checker')window.scrollTo(0,0)
- else location.hash='checker'
-}
+el('quick').onclick=()=>{location.hash='checker'}
 el('review').onclick=()=>openSheet(null)
-el('clear').onclick=()=>{chosen.clear();updateLineup();render()}
+el('clear').onclick=()=>{chosen.clear();updateLineup();render();el('query').focus({preventScroll:true})}
 el('track').onchange=updateLineup
 function render(){
  const q=normalize(el('query').value)
@@ -951,9 +987,10 @@ function render(){
  }
  sync()
  btn.onclick=()=>{
- const y=btn.getBoundingClientRect().top
  toggle(name);sync()
- window.scrollBy(0,btn.getBoundingClientRect().top-y)
+ if(!tray.hidden && btn.getBoundingClientRect().bottom>tray.getBoundingClientRect().top){
+ requestAnimationFrame(()=>btn.scrollIntoView({block:'nearest'}))
+ }
  }
  }else{
  const letter=normalize(name)[0].toUpperCase()
@@ -1015,15 +1052,20 @@ for(const id of ['close','shade'])el(id).onclick=()=>drawer(false)
 document.onkeydown=e=>{if(e.key==='Escape'&&document.body.classList.contains('open'))drawer(false)}
 document.querySelector('nav').onclick=()=>{drawer(false);window.scrollTo(0,0)}
 // A wrapped header or large filter bar must not cover results at increased text sizes.
+const tray=el('tray')
+new ResizeObserver(()=>{
+ document.documentElement.style.setProperty('--tray',tray.offsetHeight+'px')
+}).observe(tray)
 const stickyObserver=new ResizeObserver(()=>{
  const header=document.querySelector('header')
  const filters=el('filters')
- const compact=header.offsetHeight+filters.offsetHeight<=innerHeight*.35
+ const compact=header.offsetHeight+filters.offsetHeight+tray.offsetHeight<=innerHeight*.55
  header.style.position=filters.style.position=compact?'sticky':'static'
  filters.style.top=header.offsetHeight+'px'
 })
 stickyObserver.observe(document.querySelector('header'))
 stickyObserver.observe(el('filters'))
+stickyObserver.observe(tray)
 window.onhashchange=route
 route()
 </script><!--Copyright (c) 2011, vernon adams (vern@newtypography.co.uk), with Reserved Font Names "Bowlby"
