@@ -148,21 +148,19 @@ header,#tabs,#lineup .row,dialog .row{flex-wrap:wrap}
 .choices button[aria-pressed=true],#questions button[aria-pressed=true]{background:var(--ink);color:white}
 #startRace{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
 #live .row{flex-wrap:wrap;margin:8px 0;gap:0 8px}
-#live select{width:100%;margin:8px 0 18px}
-#live label{display:block;font-weight:700;margin-top:16px}
-#events{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(6.6rem,100%),1fr))}
-#events button{padding:4px}
 
+#turnGuide{max-width:70ch}
+#turnGuide section{margin:0 0 20px}
+#turnGuide h2{margin-bottom:6px}
+#turnGuide p{padding:10px 0;border-bottom:var(--line)}
+#turnGuide strong{color:var(--accent);margin-right:4px}
+#turnGuide .basic{color:var(--muted)}
 #manage{padding:0}
-#events{margin-bottom:8px}
-#alerts{scroll-margin-top:4rem}
-#live .caveat{margin-top:10px}
+#manage[open]{padding-bottom:12px}
 #topics button{flex:1 1 9rem}
-#faces{gap:4px}
-#faces button{min-width:44px;padding:4px}
 #questions button{display:block;text-align:left;width:100%;margin:6px 0}
-#answer:not(:empty),#alerts{background:white;border-left:4px solid var(--accent);padding:12px 16px;margin:16px 0}
-#answer p,#alerts p{margin-top:6px}
+#answer:not(:empty){background:white;border-left:4px solid var(--accent);padding:12px 16px;margin:16px 0}
+#answer p{margin-top:6px}
 #answer a,#live a{display:inline-block;line-height:1.5;padding:10px 0;min-height:44px}
 #answer a+a{margin-left:12px}
 #referee{padding-top:16px}
@@ -184,13 +182,11 @@ header,#tabs,#lineup .row,dialog .row{flex-wrap:wrap}
 <div id=tabs><button>All</button><button>Original</button><button>Second Wind</button></div></div>
 <p id=count></p><div id=cards></div>
 <section id=live hidden>
-<div class=row><span id=raceStatus></span><a href="#checker">Edit lineup</a></div>
-<details id=manage><summary>Finish or restore racers</summary><p>Tap a racer to silence their reminders. Tap again to bring them back.</p><div class=choices id=field></div><button id=restart>Reset race</button></details>
-<div id=raceTools><label for=actor>Who rolled, moved or used the power?</label><select id=actor></select>
-<h2>What happened?</h2><div class=choices id=events></div><div class=choices id=faces aria-label="Main die result"></div>
-<div id=alerts aria-live=polite></div>
-<p class=caveat>Check conditions at the table. Reminders don’t track positions, copied powers, twists or effect order. For a chain, select each new event and the racer responsible.</p>
-<a href="#guide">Ask the referee →</a></div></section>
+<div class=row><span id=raceStatus></span><a id=editRace href="#checker">Edit lineup</a></div>
+<div id=turnGuide></div>
+<details id=manage><summary>Finish or restore racers</summary><p>Tap a racer to hide their reminders. Tap again to restore them.</p><div class=choices id=field></div><button id=restart>Restore everyone</button></details>
+<a href="#guide">Ask the referee →</a>
+</section>
 <section id=referee hidden><h2>Ask the referee</h2><p>Pick a topic, then choose what happened.</p>
 <div class=choices id=topics></div><div id=questions></div><div id=answer aria-live=polite></div></section>
 <section id=rules hidden><h2>August 2026 • Table rulings</h2><details><summary>References</summary><p>Applies to CMYK’s base game. The original English book disagrees on shared arrivals. Use <a href="https://iello.fr/athletes-de-compete-tatillon-repond-a-vos-questions/">IELLO FAQ 2.0, 28 August</a> for revised timing and individual rulings. Its 36 racer sections inform the profiles. I could verify the <a href="https://boardgamegeek.com/filepage/307679/how-to-play-magical-athlete">17 August file listing</a> but could not inspect that English PDF directly. This is a practical digest, not a page-by-page comparison.</p></details><details><summary>Effect order</summary><p>Finish the action before reactions. Apply prevention, replacement and movement modifiers as part of the action. Simultaneous effects go track first, active racer next, then clockwise. Fix teammate order at reveal. Recheck optional conditions when priority arrives.</p></details>
@@ -751,536 +747,537 @@ function check(names,track){
  if(names.has('Scoocher')&&names.has('Suckerfish')&&['Any track','Wild Wilds'].includes(track))hits.unshift(['Wild Wilds','Community report · Repeated scoring near the backward arrow may be possible. Verify both landings and choices. Agree on a scoring cap before racing if desired. This is a house rule.'])
  return hits.sort((a,b)=>b.length-a.length || Number(/Possible turn lock/.test(b.at(-1)))-Number(/Possible turn lock/.test(a.at(-1))))
 }
-// No prefix means the acting racer. + includes everyone, ! only other racers.
 const guideData={
  "Alchemist": [
-  "1 2",
   "Stunner",
   "A forced one can become four spaces.",
   "Inchworm",
   "It cancels the move before you can take four."
  ],
  "Baba Yaga": [
-  "+land +warp",
   "Party Animal",
   "The pull can bring a crowd onto your space.",
   "Penguin",
   "Your trip can double its next roll."
  ],
  "Banana": [
-  "!pass",
   "Centaur",
   "A backwards kick can send a rival across you.",
   "Flip Flop",
   "A swap bypasses your trip entirely."
  ],
  "Blimp": [
-  "start move",
   "Coach",
   "A shared space offsets the late penalty.",
   "Gunk",
   "A late one moves you backwards."
  ],
  "Centaur": [
-  "pass",
   "Banana",
   "Kick a rival back across Banana to trip them.",
   "Penguin",
   "Your pass primes a doubled recovery roll."
  ],
  "Cheerleader": [
-  "start",
   "Gunk",
   "You keep both bonus moves even when main moves shrink.",
   "Scoocher",
   "Your cheer gives a rival a free step."
  ],
  "Coach": [
-  "+move",
   "Rocket Scientist",
   "Your shared bonus adds to a doubled roll.",
   "Gunk",
   "It cancels your speed advantage on your own roll."
  ],
  "Copycat": [
-  "+start +land +finish +power",
   "Coach",
   "A leading Coach gives you a reliable self-bonus.",
   "Twin",
   "You cannot inherit the earlier winner’s selected power."
  ],
  "Dicemonger": [
-  "+start +reroll",
   "Sisyphus",
   "Fear of sixes gives a rival reason to use your reroll.",
   "Legs",
   "Taking five skips the roll you could profit from."
  ],
  "Duelist": [
-  "+start +land +warp +duel",
   "Stunner",
   "Challenge another affected racer for a guaranteed tie in your favor.",
   "Romantic",
   "On its turn it can leave before you challenge."
  ],
  "Egg": [
-  "setup",
   "Twin",
   "Winning can give a future teammate a fresh choice of three.",
   "<NULL>",
   "If you pull ahead of it, your chosen in-race power can disappear."
  ],
  "Flip Flop": [
-  "start",
   "M.O.U.T.H.",
   "Swap it into a space you leave with one rival.",
   "Baba Yaga",
   "Check who will trip you at the destination."
  ],
  "Genius": [
-  "start roll end",
   "Stunner",
   "Call one while affected for an extra turn.",
   "Skipper",
   "A correctly called one still gives Skipper the next turn."
  ],
  "Gunk": [
-  "+move",
   "Understudy",
   "A second penalty can slow everyone else even more.",
   "Scoocher",
   "Each penalty can feed a free step."
  ],
  "Hare": [
-  "start move trip",
   "Coach",
   "A shared lead lets you move with both bonuses.",
   "Kingtripper",
   "While alone ahead you can stay down indefinitely."
  ],
  "Heckler": [
-  "+end",
   "Baba Yaga",
   "Recovery turns are likely to end where they started.",
   "Legs",
   "Five reliable spaces rarely leave it near its starting point."
  ],
  "Huge Baby": [
-  "+land +warp",
   "Party Animal",
   "Break up the host’s crowd and reduce its bonus.",
   "Banana",
   "Displacing Banana can still trip you."
  ],
  "Hypnotist": [
-  "start",
   "Coach",
   "Pull Coach onto you before your roll.",
   "M.O.U.T.H.",
   "Summon it while alone and it can eat you."
  ],
  "Inchworm": [
-  "!1",
   "Stunner",
   "Nearby rivals keep rolling ones for you.",
   "Magician",
   "A reroll can erase your trigger."
  ],
  "Lackey": [
-  "!6",
   "Mr. Dice Guy",
   "Six dice create more chances to see a six.",
   "Party Pooper",
   "No six survives the mandatory reroll."
  ],
  "Leaptoad": [
-  "move",
   "Party Animal",
   "Leap past the host on a close pull.",
   "Banana",
   "Skipping the space still counts as passing."
  ],
  "Legs": [
-  "start",
   "Coach",
   "Turn five into a predictable six.",
   "Stickler",
   "Near home you may need to roll instead."
  ],
  "Lovable Loser": [
-  "start",
   "Gunk",
   "A slower field can give you more turns to score.",
   "Cheerleader",
   "A boost can pull you out of solo last."
  ],
  "M.O.U.T.H.": [
-  "land warp",
   "Flip Flop",
   "A swap can deliver you directly to a victim.",
   "Huge Baby",
   "Outside Start you can’t settle on its space."
  ],
  "Magician": [
-  "start roll reroll",
   "Inchworm",
   "You can reroll a one to avoid losing your move.",
   "Scoocher",
   "Every retry helps Scoocher advance."
  ],
  "Mastermind": [
-  "start +finish",
   "Scoocher",
   "Consider predicting it in a power-heavy field.",
   "Doppelgängster",
   "The intercepted finisher cannot fulfill your prediction."
  ],
  "Party Animal": [
-  "start move",
   "Coach",
   "Pull Coach onto your space for another bonus.",
   "Huge Baby",
   "It can scatter your guests before the count."
  ],
  "Rocket Scientist": [
-  "roll move",
   "Coach",
   "A shared bonus extends a sprint.",
   "Stickler",
   "An oversized double can waste the entire move."
  ],
  "Romantic": [
-  "+land +warp",
   "Hypnotist",
   "Pulling one racer onto a lone host creates a meeting.",
   "Suckerfish",
   "Riding together never creates a meeting between the two arrivals."
  ],
  "Scoocher": [
-  "!power !reroll",
   "Suckerfish",
   "Each new ride can start another step until the rider declines.",
   "<NULL>",
   "Once ahead of it you lose your reactions."
  ],
  "Sisyphus": [
-  "setup 6",
   "Party Pooper",
   "Reroll sixes before they cost you points.",
   "Critic",
   "When you are ahead, a forced reroll can turn a safe roll into a costly six."
  ],
  "Skipper": [
-  "+1",
   "Stunner",
   "Your own forced ones can give you consecutive turns.",
   "Legs",
   "Taking five gives you no chance to steal the next turn."
  ],
  "Stickler": [
-  "!finish",
   "Coach",
   "A shared bonus helps you sprint while rivals still need exact finishes.",
   "Scoocher",
   "One-space bonus moves make exact finishes easy."
  ],
  "Suckerfish": [
-  "!move",
   "Scoocher",
   "A shared space lets you decide whether to keep the chain going.",
   "Flip Flop",
   "You can’t follow a swap."
  ],
  "Third Wheel": [
-  "start",
   "Coach",
   "Join a pair with Coach for a bonus before rolling.",
   "Baba Yaga",
   "Joining Baba costs your upcoming main move."
  ],
  "Twin": [
-  "setup",
   "Egg",
   "If Egg previously won, take a fresh choice of three.",
   "<NULL>",
   "Passing the suppressor can switch off the power you borrowed."
  ],
  "Bite Mark": [
-  "1 2 pass",
   "Stunner",
   "A forced one transforms you before moving.",
   "<NULL>",
   "You lose the attack as soon as you pass it."
  ],
  "Blunderdog": [
-  "roll move",
   "Le Saboteur",
   "A three can reverse your retreat when not last.",
   "Stickler",
   "Tripled rolls can overshoot the finish."
  ],
  "Cheatah": [
-  "start",
   "Inchworm",
   "A secretly set one cannot be stolen.",
   "Stickler",
   "An exact finish makes your chosen number easier to guess."
  ],
  "Critic": [
-  "!roll",
   "Icarus",
   "Forcing a safe roll again can expose a fatal six.",
   "Mole",
   "An isolated Mole can skip the roll you would challenge."
  ],
  "Diva": [
-  "start",
   "Nepo Baby",
   "Starting last can put you at the first corner immediately.",
   "Baba Yaga",
   "Swapping onto a shared space with Baba can trip you."
  ],
  "Doppelgängster": [
-  "+finish",
   "Kraken",
   "Intercept Kraken for a fresh mass warp.",
   "Nepo Baby",
   "If you inherit a setup effect, its window has already passed."
  ],
  "Gloth": [
-  "move +finish",
   "Spoilsport",
   "An early cancellation can bank your three points.",
   "Cheerleader",
   "An unwanted boost can push you beyond corner two."
  ],
  "Hog Knight": [
-  "setup +land +warp",
   "Understudy",
   "A second hog can stack with yours.",
   "Soulmate",
   "A visitor warping onto your hog can take it."
  ],
  "Hopfrog": [
-  "end",
   "Gunk",
   "A one reduced to zero can keep you one behind.",
   "Party Animal",
   "A pull can break the one-space gap you need for a repeat turn."
  ],
  "Hotel": [
-  "!land !warp",
   "Soulmate",
   "Repeated visits can earn repeated payments.",
   "Leaptoad",
   "It skips your occupied space instead of checking in."
  ],
  "Icarus": [
-  "6 move",
   "Party Pooper",
   "A forced reroll protects you from elimination.",
   "Critic",
   "Another roll means another chance of disaster."
  ],
  "Kingtripper": [
-  "start",
   "Hare",
   "A downed solo leader cannot stand on a skipped move.",
   "Penguin",
   "Your trip can accelerate the leader."
  ],
  "Kraken": [
-  "start",
   "Heckler",
   "Teammate Heckler can profit from the recovery turns you cause.",
   "Penguin",
   "Your mass trip can give it a double."
  ],
  "Le Saboteur": [
-  "!3",
   "Mr. Dice Guy",
   "Any three among six dice can reverse the move.",
   "Blunderdog",
   "A second reversal can help it move forward."
  ],
  "Magical Athlete": [
-  "roll",
   "Stunner",
   "A forced one sends you seven spaces.",
   "Inchworm",
   "A one can lose the entire main move."
  ],
  "Mr. Dice Guy": [
-  "start roll",
   "Lackey",
   "A teammate can profit from a six you didn’t choose.",
   "Le Saboteur",
   "Even an unused three can reverse your move."
  ],
  "Mole": [
-  "start",
   "Gunk",
   "Taking six can keep your lead in a slower field.",
   "Soulmate",
   "A visitor warping onto you can take away the fixed six."
  ],
  "Mush": [
-  "1 2",
   "Stunner",
   "Forced ones keep adding powers.",
   "Switcharoo",
   "A rival can steal your accumulated powers."
  ],
  "Nemesis": [
-  "!roll",
   "Stunner",
   "Two affected racers can match automatically.",
   "Cheatah",
   "There is no roll to match."
  ],
  "Nepo Baby": [
-  "setup",
   "Coach",
   "If Coach catches you, share the space for bonus speed.",
   "Kingtripper",
   "Your head start makes you an early target."
  ],
  "<NULL>": [
-  "+start +pass +move",
   "Nepo Baby",
   "An early leader immediately suffers your penalty.",
   "Re-Runner",
   "You cannot suppress its between-race return."
  ],
  "Overtaker": [
-  "move",
   "Nepo Baby",
   "A racer ahead from setup gives you an early boost.",
   "Stickler",
   "A crowded field can make you overshoot."
  ],
  "Party Pooper": [
-  "+6 +reroll +duel",
   "Duelist",
   "More duel dice mean more chances to reroll sixes.",
   "Stunner",
   "Forced ones remove chances to roll sixes."
  ],
  "Penguin": [
-  "!pass trip start move",
   "The Hose",
   "A spray can set up your next double.",
   "Stickler",
   "A forced double can be too long near home."
  ],
  "Re-Runner": [
-  "setup +finish",
   "Coach",
   "Returning alongside a teammate Coach gives a shared opening bonus.",
   "M.O.U.T.H.",
   "An early elimination costs a shot at this race’s prize."
  ],
  "Show-Off": [
-  "roll",
   "Coach",
   "Take a bonus without risking another die.",
   "Stunner",
   "A second forced one wipes out the move."
  ],
  "Soulmate": [
-  "setup start",
   "Coach",
   "Choose Coach for a potential warp and speed boost.",
   "Baba Yaga",
   "A reunion can trip you before your roll."
  ],
  "Speed Demon": [
-  "start move",
   "Stepdad",
   "A boost can get you over the line before the next lead check.",
   "Stickler",
   "Your accumulated bonus can prevent an exact finish."
  ],
  "Spoilsport": [
-  "start",
   "Nepo Baby",
   "One opponent already starts ahead. You still need every other rival five clear.",
   "Cheerleader",
   "A boost can close the gap before you cancel."
  ],
  "Stepdad": [
-  "!move !finish",
   "Rocket Scientist",
   "Give a sprinter the bonus for a shot at three points.",
   "Doppelgängster",
   "An intercepted finish earns nothing."
  ],
  "Streaker": [
-  "pass",
   "Nepo Baby",
   "The head start gives you someone to pass.",
   "Banana",
   "A scoring pass can cost your next move."
  ],
  "Stunner": [
-  "!roll !reroll !duel",
   "Inchworm",
   "Together you can shut down nearby rivals’ main moves.",
   "Genius",
   "It can call one for extra turns."
  ],
  "Switcharoo": [
-  "end",
   "Mush",
   "Steal control after it collects powers.",
   "Leaptoad",
   "It can jump past your exchange range."
  ],
  "Tail": [
-  "start",
   "Coach",
   "Warp next to a racer if Coach is waiting behind it.",
   "Banana",
   "Following Banana sets you up to cross it."
  ],
  "The Hose": [
-  "end",
   "Hare",
   "Trip a nearby lone leader that cannot recover.",
   "Stunner",
   "A forced one shrinks your reach."
  ],
  "Understudy": [
-  "setup",
   "Hog Knight",
   "A copied hog can stack with the original.",
   "Re-Runner",
   "You cannot acquire future race appearances."
  ]
 }
-const events={setup:'Race setup',start:'Turn start',roll:'Main roll',reroll:'Reroll',move:'Moving',pass:'Passing',land:'Landing',warp:'Warp',trip:'Trip',power:'Power used',finish:'Finish',end:'Turn end',duel:'Duel'}
-const advice={
- duel:'Check that the racers still share a space. Resolve a roll-off. Duelist wins ties. Main-roll triggers do not apply.',
- setup:'Resolve pre-race powers before the first turn. Set a fixed order for teammates.',
- start:'Check start-of-turn powers even if the racer is down. Stand up at the main move, unless a power says otherwise.',
- roll:'Resolve rerolls before reacting to the final die face.',
- reroll:'Discard the old result. Resolve reactions to the reroll itself, then check the new face under Main roll.',
- move:'Apply modifiers before moving. Zero stays put. A negative total moves backwards, never beyond Start.',
- pass:'Only a move that starts and ends on opposite sides counts. Check both directions.',
- land:'Resolve the track first. Racers arriving together do not trigger meeting powers between themselves.',
- warp:'Resolve the destination as a stop. Skip all passing and moving triggers along the way.',
- trip:'Finish the move, then lay the racer down. Powers still work. Normally the next main move is spent standing up.',
- power:'Finish the original effect first. Resolve new reactions before returning to waiting effects.',
- finish:'Check the distance before crossing. Resolve the finish, then mark the racer out. Their powers usually stop.',
- end:'Resolve outstanding effects before checking final positions and extra turns.'
+const phases={
+ "setup": {
+  "Egg": "Draw three racers and choose one power, including its setup effect.",
+  "Sisyphus": "Collect four points before racing.",
+  "Twin": "Choose a previous winner’s power, including setup effects.",
+  "Hog Knight": "Start riding the hog.",
+  "Nepo Baby": "Start on the first corner.",
+  "Soulmate": "Choose an opposing racer to follow.",
+  "Understudy": "Copy another entrant’s power, including setup effects.",
+  "Re-Runner": "After its first appearance, add it to every remaining race."
+ },
+ "before": {
+  "Blimp": "Check the second corner now. Before it, add 3 to the main move. At or beyond it, subtract 1.",
+  "Cheerleader": "You may move everyone tied for last two spaces together, then move yourself one.",
+  "Duelist": "You can challenge someone sharing your space, even at Start. The higher roll moves two. You win ties.",
+  "Flip Flop": "Instead of rolling, you can swap spaces with another racer. Both warp.",
+  "Genius": "Call your number before rolling. A correct prediction earns another turn.",
+  "Hare": "If alone in front, skip the main move. Otherwise add 2.",
+  "Hypnotist": "You may warp one racer onto your space.",
+  "Legs": "Choose between rolling and taking five. Apply movement modifiers either way.",
+  "Lovable Loser": "Score one if alone in last place, even when tripped.",
+  "Mastermind": "On your first turn, predict the winner. You can pick yourself.",
+  "Party Animal": "Pull everyone one space toward you together. Add 1 per other racer now with you.",
+  "Third Wheel": "You may warp to a space with exactly two racers.",
+  "Cheatah": "Set your die secretly. If the player on your right guesses it, stay put.",
+  "Diva": "If last, swap with a leader. Otherwise swap with a trailer.",
+  "Kingtripper": "You may trip one leader. Choose among ties.",
+  "Kraken": "Once per race, you can bring every rival to you and trip them.",
+  "Mole": "If nobody is within one space, you may take six instead of rolling.",
+  "Mr. Dice Guy": "Roll all six dice. Choose a repeated number or stay put if all are different.",
+  "Penguin": "If tripped, double your main roll instead of skipping, then stand up.",
+  "Soulmate": "Warp to your chosen racer if they’re within five spaces, even behind you.",
+  "Speed Demon": "Four or more spaces clear? You’re eliminated. Otherwise add your points to your main move.",
+  "Spoilsport": "If every rival is at least five spaces ahead, end the race and take three points.",
+  "Tail": "You may warp just behind the next racer ahead before moving."
+ },
+ "during": {
+  "Alchemist": "You can turn a main roll of 1 or 2 into four spaces. The die face stays the same.",
+  "Baba Yaga": "Trip racers you land with or who land with you. Simultaneous arrivals are exempt.",
+  "Banana": "Trip anyone who crosses you in either direction, even if they jump over you.",
+  "Centaur": "Push each racer you pass back two spaces, never beyond Start.",
+  "Coach": "Everyone on your space, including you, adds 1 to their main move.",
+  "Copycat": "Keep checking the leader. Switch powers when the lead changes and choose among ties.",
+  "Dicemonger": "Offer one main reroll per racer per turn. Move one before another racer rerolls.",
+  "Duelist": "A new shared space can mean another duel. Finish the current action first.",
+  "Gunk": "Subtract 1 from every rival’s main move, without changing their die.",
+  "Huge Baby": "Outside Start, put anyone sharing your space one space behind you.",
+  "Inchworm": "When another racer keeps a main roll of 1, cancel their whole move and move one yourself.",
+  "Lackey": "When another racer keeps a main roll of 6, move two before they move.",
+  "Leaptoad": "Count only empty spaces, even on forced moves or retreats.",
+  "M.O.U.T.H.": "Eat the sole racer already there when you land. Visitors who join you are safe.",
+  "Magician": "You may reroll your main die twice. Keep the last result.",
+  "Rocket Scientist": "You can double your roll before adding bonuses. If you do, trip after moving.",
+  "Romantic": "Move two when a landing brings exactly two racers together. Arriving together doesn’t count.",
+  "Scoocher": "Move one after each other racer’s power resolves. Repeat for each new activation.",
+  "Sisyphus": "On a kept main 6, return to Start and lose a point instead of moving.",
+  "Stickler": "Cancel any rival’s move that overshoots the finish, including bonus moves.",
+  "Suckerfish": "When someone leaves your space, you can ride for that whole move. You can’t follow warps.",
+  "Bite Mark": "A main 1 or 2 transforms you before moving. From then on eliminate racers you pass.",
+  "Blunderdog": "Triple your main roll if last. Otherwise move backwards the normal distance.",
+  "Critic": "Once per turn, you may force a racer ahead to reroll their main die.",
+  "Gloth": "Subtract 1 from your main move.",
+  "Hog Knight": "Give the rider +2 on main moves. Anyone landing on the hog takes it.",
+  "Hotel": "Each visitor pays you one point or trips if unable to pay.",
+  "Icarus": "Add 3 to the main move. A kept main 6 eliminates you.",
+  "Le Saboteur": "Reverse another racer’s entire main move on a 3, including modifiers.",
+  "Magical Athlete": "1 move seven · 2 summon last · 3 warp and trip the group · 4 move four and go again · 5 leaders retreat five · 6 move six and trip those passed.",
+  "Mush": "On a main 1 or 2, draw and add a power before moving. Keep previous powers.",
+  "Nemesis": "Roll alongside another racer’s main roll. If you match, move that far after them.",
+  "<NULL>": "Racers ahead lose their powers and take −1 on main moves. Passing you cuts powers immediately.",
+  "Overtaker": "Add 1 per racer still ahead and racing.",
+  "Party Pooper": "Reroll every six, including duel rolls. Move one each time.",
+  "Penguin": "Trip yourself whenever someone passes you.",
+  "Show-Off": "You can keep adding higher rolls. A repeat or lower roll wipes out the move.",
+  "Stepdad": "Give the racer on your left +2 to their main move. Replace them if eliminated.",
+  "Streaker": "Score one for passing at least one racer on your main move, regardless of how many.",
+  "Stunner": "Other racers on or adjacent to your space roll ones on every roll."
+ },
+ "after": {
+  "Heckler": "Move two if the racer ended within one space of where they began, including on your own turn.",
+  "Hopfrog": "Take another turn if you end exactly one space behind a racer.",
+  "Switcharoo": "You can swap control with a racer within one space. Leave both pieces where they are.",
+  "The Hose": "Roll once and trip every racer that far ahead or closer, excluding anyone on your space.",
+  "Skipper": "If anyone kept a main roll of 1, Skipper goes next, even after its own turn.",
+  "Genius": "Take your earned extra turn after everything resolves. Skipper takes priority on a 1."
+ },
+ "finish": {
+  "Doppelgängster": "Intercept the first would-be winner. Eliminate them instead and take their power.",
+  "Mastermind": "If your prediction wins while you’re still racing, take second immediately and end the race.",
+  "Stepdad": "Take three points if your beneficiary wins while your power is active.",
+  "Gloth": "When the race ends, score three if you haven’t passed the second corner.",
+  "Re-Runner": "Keep this racer for the next race as an extra entrant."
+ }
 }
-function reminders(names,actor,event,face){
- return names.filter(n=>guideData[n][0].split(' ').some(tag=>{
-  const scope=tag[0]
-  if(scope==='!'?actor===n:scope!=='+'&&actor!==n)return false
-  const trigger=tag.replace(/^[+!]/,'')
-  return trigger===event||(event==='roll'&&trigger===String(face))
- }))
+function turnGuide(active){
+ const names=new Set(active)
+ return Object.entries(phases).map(([key,entries])=>[key,Object.entries(entries).filter(([name])=>names.has(name))])
 }
 const rulings={
  'Passing':[
@@ -1500,7 +1497,7 @@ function toggle(name){
  updateLineup(chosen.has(name))
 }
 function matchupPicks(name){
- const [,ally,benefit,rival,danger]=guideData[name]
+ const [ally,benefit,rival,danger]=guideData[name]
  for(const [heading,target,reason] of [['Best partners',ally,benefit],['Worst matchups',rival,danger]]){
  add(bio,'h3',heading)
  const link=add(bio,'button',target)
@@ -1510,7 +1507,7 @@ function matchupPicks(name){
  }
  add(bio,'p','Strategy picks for this racer. A partner can be a rival whose power helps you.').className='caveat'
 }
-let eventKey='start',die='',topic='',caseIndex=-1
+let topic='',caseIndex=-1
 const out=new Set()
 function option(parent,text,active,fn){
  const b=add(parent,'button',text)
@@ -1518,68 +1515,44 @@ function option(parent,text,active,fn){
  b.onclick=fn
  return b
 }
+const phaseLabels={setup:'Race setup',before:'Before the turn',during:'During the turn',after:'After the turn',finish:'At the finish'}
+const basics={
+ before:'Check start-of-turn powers. A tripped racer normally stands up instead of making a main move.',
+ during:'Resolve track effects first, then the active racer, then the others clockwise.',
+ after:'Finish any remaining effects, then pass the turn clockwise.'
+}
 function live(){
- const actor=el('actor'),field=el('field')
- for(const n of out)if(!chosen.has(n))out.delete(n)
+ const field=el('field'),guide=el('turnGuide')
  const active=[...chosen].filter(n=>!out.has(n))
- const old=actor.value
- actor.replaceChildren()
- for(const name of active)add(actor,'option',name)
- if(active.includes(old))actor.value=old
+ el('raceStatus').textContent=chosen.size?active.length+' of '+chosen.size+' active · '+el('track').value:'Select racers to see turn reminders.'
+ el('editRace').textContent=chosen.size?'Edit lineup':'Choose racers →'
+ el('manage').hidden=!chosen.size
+ el('restart').hidden=!out.size
  field.replaceChildren()
  for(const name of chosen)option(field,name+(out.has(name)?' · out':''),out.has(name),()=>{
  if(out.has(name))out.delete(name)
  else out.add(name)
  live()
+ field.children[[...chosen].indexOf(name)].focus({preventScroll:true})
  })
- el('raceTools').hidden=!active.length
- el('raceStatus').textContent=!chosen.size?'Choose racers in Check combos to start.':active.length+' of '+chosen.size+' active · '+el('track').value
- el('manage').hidden=!chosen.size
- displayEvent()
-}
-function displayEvent(){
- const actor=el('actor').value
- for(const b of el('events').children)b.setAttribute('aria-pressed',b.dataset.key===eventKey)
- el('faces').hidden=eventKey!=='roll'
- for(const b of el('faces').children)b.setAttribute('aria-pressed',b.textContent===die)
- const list=el('alerts')
- list.replaceChildren()
- if(!actor)return
- const names=[...chosen].filter(n=>!out.has(n))
- const matches=reminders(names,actor,eventKey,die)
- add(list,'h2',events[eventKey]+(eventKey==='roll'&&die?' · '+die:''))
- add(list,'p',advice[eventKey])
- if(eventKey==='roll'&&!die)add(list,'p','Tap a number to check roll-specific powers.')
- if(eventKey==='power'&&actor==='Suckerfish'&&names.includes('Scoocher'))add(list,'p','After each ride, Scoocher moves one. Suckerfish chooses again if still sharing that space.')
- if(eventKey==='land'&&names.includes('Suckerfish')&&names.includes('Romantic'))add(list,'p','Romantic gets no move just because Suckerfish arrives with its carrier.')
- if(eventKey==='roll'&&die==='6'&&names.includes('Party Pooper')){
- add(list,'h3','Party Pooper · Reroll first')
- add(list,'p','Move Party Pooper one for the reroll. Select the replacement die before resolving any sixes.')
+ guide.replaceChildren()
+ if(!active.length){
+ if(chosen.size)add(guide,'p','All racers are out. Restore racers below to start again.')
  return
  }
- if(!matches.length&&!(eventKey==='roll'&&!die))add(list,'p','No other listed reminders for this event.').className='caveat'
- for(const name of matches){
- const r=racers.find(r=>r.name===name)
- const row=add(list,'div','')
- row.className='note'
- const link=add(row,'button',name)
- link.className='link'
- link.onclick=()=>openSheet(name)
- add(row,'p',name==='Magical Athlete'&&eventKey==='roll'&&die?['Move seven.','Warp all last-place racers to you together.','Warp to another racer and trip everyone there.','Move four and take another turn.','All leaders move back five.','Move six and trip racers you pass.'][Number(die)-1]:r.skill)
+ for(const [key,items] of turnGuide(active)){
+ if(!items.length&&!basics[key])continue
+ const section=add(guide,'section','')
+ add(section,'h2',phaseLabels[key])
+ if(!items.length)add(section,'p',basics[key]).className='basic'
+ for(const [name,text] of items){
+ const line=add(section,'p','')
+ add(line,'strong',name+' ')
+ line.append(text)
+ }
  }
 }
-function revealAlerts(){
- const target=el('alerts')
- const y=target.getBoundingClientRect().top
- if(y>innerHeight*.66)window.scrollBy(0,y-innerHeight*.45)
-}
-for(const [key,title] of Object.entries(events)){
- const btn=option(el('events'),title,false,()=>{eventKey=key;die='';displayEvent();revealAlerts()})
- btn.dataset.key=key
-}
-for(const n of '123456')option(el('faces'),n,false,()=>{die=n;displayEvent();revealAlerts()})
-el('actor').onchange=()=>{die='';displayEvent()}
-el('restart').onclick=()=>{out.clear();eventKey='start';die='';live()}
+el('restart').onclick=()=>{out.clear();live();el('manage').open=false}
 function resolveRule(){
  const choices=el('questions'),answer=el('answer')
  choices.replaceChildren()
@@ -1748,12 +1721,13 @@ function route(){
  if(dialog.open)dialog.close()
  page=['#checker','#guide','#live'].includes(location.hash)?location.hash.slice(1):'almanac'
  const guide=page==='guide',combo=page==='checker',race=page==='live'
+ el('intro').hidden=race
  el('live').hidden=!race
  el('filters').hidden=race
  el('referee').hidden=!guide
  el('count').hidden=race
  el('title').textContent=race?'Live race':guide?'Rules & referee':combo?'Check combos':'Almanac'
- el('intro').textContent=race?'Tap an event to see which powers to check.':guide?'Resolve a situation or search the reference below.':combo?'Pick racers from either edition.':'72 racers across two editions'
+ el('intro').textContent=race?'':guide?'Resolve a situation or search the reference below.':combo?'Pick racers from either edition.':'72 racers across two editions'
  el('lineup').hidden=!combo
  el('rules').hidden=!guide
  el('tabs').hidden=cards.hidden=guide||race
