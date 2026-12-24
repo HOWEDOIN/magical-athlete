@@ -56,9 +56,28 @@ input::placeholder{color:var(--muted)}
 #tabs button,.plain,.link{border:0;border-radius:0;background:transparent;padding:0}
 #tabs button{color:var(--muted);border-bottom:3px solid transparent;padding:10px 0}
 #tabs [aria-pressed=true]{color:var(--ink);border-color:var(--accent)}
-#rankMenu{margin:12px 0}
-#rankMenu label{display:flex;align-items:center;gap:12px;font-weight:bold}
-#ranking{min-width:0;flex:1}
+ .tools{display:flex;gap:10px;flex-wrap:wrap}
+.tools .search{flex:1 1 9rem;min-width:0;gap:8px}
+.tools input{min-height:44px;width:100%}
+#rankMenu{position:relative;display:flex;align-items:center;max-width:100%}
+#rankMenu svg{position:absolute;left:12px;pointer-events:none}
+#rankMenu::after{content:"";position:absolute;right:15px;width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);pointer-events:none}
+#ranking{appearance:none;-webkit-appearance:none;min-height:46px;padding:8px 36px 8px 40px;font-weight:bold;width:100%;cursor:pointer}
+#tabs{margin-top:4px}
+#tabs button{min-width:44px}
+#rankInfo{border:0}
+#rankInfo summary{padding:10px 0}
+#rankInfo p{padding-bottom:8px}
+@media(max-width:34rem){
+ .tools{gap:8px}
+ .tools .search{padding-left:10px;gap:6px}
+ .tools input{padding-right:4px}
+ #rankMenu svg{display:none}
+ #ranking{padding-left:12px;padding-right:30px}
+ #rankMenu::after{right:12px}
+ #filters #tabs{display:grid;grid-template-columns:1fr 1.4fr 2fr;gap:0}
+ #tabs button{height:100%;line-height:1.25}
+}
 #rankInfo,.simStats{font-size:.9375rem;color:var(--muted);line-height:1.45;margin:10px 0}
 .simStats strong{color:var(--ink)}
 .entry em.stats{font-variant-numeric:tabular-nums;display:block;margin-top:4px}
@@ -257,10 +276,10 @@ header,#tabs,#lineup .row,dialog .row{flex-wrap:wrap}
 <div id=picks role=group aria-label="Selected racers. Scroll horizontally to see more."></div>
 <div class=row><span id=hint aria-live=polite></span><button id=review>Results</button></div>
 </div></section>
-<div id=filters><label class=search><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6"/></svg><input type=search id=query aria-label="Search"></label>
+<div id=filters><div class=tools><label class=search><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6"/></svg><input type=search id=query aria-label="Search"></label>
+<div id=rankMenu hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h18M3 12h12M3 19h6"/></svg><select id=ranking aria-label="Sort racers by"><option value=name>A–Z</option><option value=points>Tier list</option><option value=wins>Win rate</option></select></div></div>
 <div id=tabs><button>All</button><button>Original</button><button>Second Wind</button></div></div>
-<div id=rankMenu hidden><label>View <select id=ranking><option value=name>Alphabetical</option><option value=points>Tier list · points</option><option value=wins>First-place rate</option></select></label>
-<p id=rankInfo hidden>Tiers use average points per race. First-place rate shows how often a racer wins. <a href="https://magicalathlete.org/tier-list/" target="_blank" rel="noopener">MagicalAthlete.org</a> · 197,092 simulated races with 4–6 racers across four tracks, November 2026.</p></div>
+<details id=rankInfo hidden><summary>How rankings work</summary><p>Tiers use average points per race. First-place rate shows how often a racer wins. <a href="https://magicalathlete.org/tier-list/" target="_blank" rel="noopener">MagicalAthlete.org</a> · 197,092 simulated races with 4–6 racers across four tracks, November 2026.</p></details>
 <p id=count></p><div id=cards></div>
 <section id=live hidden>
 <div class=row><span id=raceStatus></span><a id=editRace href="#checker">Edit lineup</a></div>
@@ -2017,6 +2036,7 @@ function route(){
  const guide=page==='guide',combo=page==='checker',race=page==='live'
  el('intro').hidden=race
  el('live').hidden=!race
+ el('rankInfo').hidden=page!=='almanac'||el('ranking').value==='name'
  el('rankMenu').hidden=page!=='almanac'
  el('filters').hidden=race
  el('referee').hidden=!guide
@@ -2028,7 +2048,8 @@ function route(){
  el('tabs').hidden=cards.hidden=guide||race
  const view=views.get(page)
  el('query').value=view?.query||''
- el('query').placeholder=guide?'Search rules and twists':combo?'Find a racer':'Find a racer or ability'
+ el('query').placeholder=guide?'Search rules and twists':combo?'Find a racer':'Racer or ability'
+ el('query').setAttribute('aria-label',page==='almanac'?'Search racers or abilities':el('query').placeholder)
  filter=view?.filter||0
  for(const a of document.querySelectorAll('nav a')){
  if(a.hash==='#'+page)a.setAttribute('aria-current','page')
