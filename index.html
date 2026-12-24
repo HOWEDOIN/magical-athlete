@@ -92,9 +92,10 @@ input::placeholder{color:var(--muted)}
 #cards.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(7rem,100%),1fr));gap:8px;background:none;overflow:visible}
 .grid button{min-height:48px;overflow-wrap:anywhere;padding:6px}
 .grid [aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
-#lineup{margin-top:12px}
-#clear{min-width:44px}
-#track{min-width:min(8.25rem,100%);flex:1}
+#lineup{position:relative;display:flex;align-items:center;max-width:100%}
+#lineup::after{content:"";position:absolute;right:13px;width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);pointer-events:none}
+#clear{min-width:44px;margin-left:auto}
+#track{appearance:none;-webkit-appearance:none;font-weight:bold;min-height:46px;padding:8px 30px 8px 10px;width:100%}
 #tray{position:fixed;z-index:2;inset:auto 0 0 var(--rail);background:white;border-top:var(--line);box-shadow:0 -4px 16px #18243b0d;padding-bottom:env(safe-area-inset-bottom)}
 .trayBody{max-width:1080px;margin:auto;padding:8px var(--gutter);display:grid;gap:6px}
 #picks{display:flex;gap:8px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;min-width:0}
@@ -155,7 +156,7 @@ details p{margin:4px 0 12px}
  #tray{bottom:var(--navHeight,62px);padding-bottom:0}
  .trayBody{grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px}
  #review{padding:6px 8px;line-height:1.15;max-width:39vw;font-size:.9375rem;text-wrap:balance}
- #lineup #startRace{display:none}
+ #tray #startRace{display:none}
  #tray .row{min-width:0}
  #picks button{font-size:.9375rem}
  body{--rail:0px;--gutter:16px}
@@ -164,14 +165,14 @@ details p{margin:4px 0 12px}
  #tabs{gap:14px;font-size:1rem}
  #cards.grid{grid-template-columns:repeat(auto-fill,minmax(min(6.75rem,100%),1fr))}
 
- #lineup .row{gap:8px}
- #track{padding:6px}
+
+ #tray .row{gap:6px}
  h1{font-size:1.6875rem}
  header .logo{font-size:1.125rem}
  #racerName{font-size:1.5rem}
  dialog{--sheet:var(--gutter);margin:auto 0 0;max-height:94dvh;width:100%;max-width:100%;border-radius:14px 14px 0 0}
 }
-header,#tabs,#lineup .row,dialog .row{flex-wrap:wrap}
+header,#tabs,dialog .row{flex-wrap:wrap}
 
 @media(max-width:350px){header{gap:8px}}
 @media(max-width:30rem){
@@ -204,9 +205,29 @@ header,#tabs,#lineup .row,dialog .row{flex-wrap:wrap}
 #turnGuide .basic{color:var(--muted)}
 #manage{padding:0}
 #manage[open]{padding-bottom:12px}
-#topics button{flex:1 1 9rem}
-#questions button{display:block;text-align:left;width:100%;margin:6px 0}
-#answer:not(:empty){background:white;border-left:4px solid var(--accent);padding:12px 16px;margin:16px 0}
+main:has(#guideMode:not([hidden])){max-width:calc(42rem + 2 * var(--gutter))}
+#guideMode{display:flex;border-bottom:var(--line);gap:18px;margin-top:12px}
+#guideMode button{border:0;border-radius:0;background:none;color:var(--muted);border-bottom:3px solid transparent;padding:10px 2px}
+#guideMode [aria-pressed=true]{color:var(--ink);border-color:var(--accent)}
+#referee #prompt{margin-bottom:12px;outline:none}
+#topics,#questions{background:white;border-radius:12px;overflow:hidden}
+#topics button,#questions button{display:flex;align-items:center;gap:12px;text-align:left;width:100%;border:0;border-radius:0;padding:14px 16px;min-height:54px}
+#topics button+button,#questions button+button,#questions #answer+button{border-top:var(--line)}
+#topics button::after,#questions button::after{content:"";width:8px;height:8px;flex:none;margin-left:auto;border:solid var(--muted);border-width:2px 2px 0 0;transform:rotate(45deg)}
+#topics svg{color:var(--accent);width:23px;height:23px}
+#questions button[aria-pressed=true]{background:#e8edf5;color:var(--ink)}
+#questions button[aria-pressed=true]::after{transform:rotate(135deg)}
+@media(hover:hover){#topics button:hover,#questions button:hover{background:#edf1f5}}
+#changeTopic{color:#194c83}
+#answer{outline:none}
+#answer h3{color:var(--accent)}
+#live #raceBar{max-width:70ch}
+#live #raceBar.empty{display:block;margin:18px 0;max-width:32rem}
+#raceBar.empty #raceStatus{display:block;color:var(--muted)}
+#live #raceBar.empty a{margin-top:16px;display:inline-flex;align-items:center;padding:12px 20px;background:var(--accent);color:white;border-radius:10px;text-decoration:none;font-weight:bold}
+@media(max-width:23rem){#filters:has(#lineup:not([hidden])) .search{flex-basis:8rem}}
+
+#answer:not(:empty){background:#fff7f4;border-left:4px solid var(--accent);padding:12px 16px;margin:0}
 #answer p{margin-top:6px}
 #answer a,#live a{display:inline-block;line-height:1.5;padding:10px 0;min-height:44px}
 #answer a+a{margin-left:12px}
@@ -271,24 +292,27 @@ header,#tabs,#lineup .row,dialog .row{flex-wrap:wrap}
 <p>Unofficial field guide</p></aside>
 <dialog id=profile aria-labelledby=racerName><div class=row><button id=back class=plain>Back</button><button id=dismiss class=plain aria-label="Close"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id=bio tabindex="-1" autofocus></div><footer><button class=action id=selectRacer></button></footer></dialog>
 <main><h1 id=title></h1><p id=intro></p>
-<section id=lineup hidden><div class=row><select id=track aria-label="Race track"><option>Any track</option><option>Mild Mile</option><option>Wild Wilds</option><option>Twisty Twirl</option><option>Whirly World</option></select><button id=clear class=plain>Clear</button><a id=startRace href="#live">Live race →</a></div></section>
+<div id=guideMode hidden role=group aria-label="Rules view"><button id=ask aria-pressed=true>Ask the referee</button><button id=browse aria-pressed=false>Rulebook</button></div>
 <section id=tray hidden aria-label="Selected lineup"><div class=trayBody>
 <div id=picks role=group aria-label="Selected racers. Scroll horizontally to see more."></div>
-<div class=row><span id=hint aria-live=polite></span><button id=review>Results</button></div>
+<div class=row><span id=hint aria-live=polite></span><a id=startRace href="#live">Live race →</a><button id=review>Results</button></div>
 </div></section>
 <div id=filters><div class=tools><label class=search><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6"/></svg><input type=search id=query aria-label="Search"></label>
+<div id=lineup hidden><select id=track aria-label="Race track"><option>Any track</option><option>Mild Mile</option><option>Wild Wilds</option><option>Twisty Twirl</option><option>Whirly World</option></select></div>
 <div id=rankMenu hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h18M3 12h12M3 19h6"/></svg><select id=ranking aria-label="Sort racers by"><option value=name>A–Z</option><option value=points>Tier list</option><option value=wins>Win rate</option></select></div></div>
 <div id=tabs><button>All</button><button>Original</button><button>Second Wind</button></div></div>
 <details id=rankInfo hidden><summary>How rankings work</summary><p>Tiers use average points per race. First-place rate shows how often a racer wins. <a href="https://magicalathlete.org/tier-list/" target="_blank" rel="noopener">MagicalAthlete.org</a> · 197,092 simulated races with 4–6 racers across four tracks, November 2026.</p></details>
-<p id=count></p><div id=cards></div>
+<div class=row><p id=count></p><button id=clear hidden class=plain>Clear lineup</button></div><div id=cards></div>
 <section id=live hidden>
-<div class=row><span id=raceStatus></span><a id=editRace href="#checker">Edit lineup</a></div>
+<div class=row id=raceBar><span id=raceStatus></span><a id=editRace href="#checker">Edit lineup</a></div>
 <div id=raceTabs role=tablist aria-label="Racer perspective"></div><div id=turnGuide role=tabpanel tabindex=0></div>
 <details id=manage><summary>Finish or restore racers</summary><p>Tap a racer to hide their reminders. Tap again to restore them.</p><div class=choices id=field></div><button id=restart>Restore everyone</button></details>
-<a href="#guide">Ask the referee →</a>
+<a id=liveAsk href="#guide">Ask the referee →</a>
 </section>
-<section id=referee hidden><h2>Ask the referee</h2><p>Pick a topic, then choose what happened.</p>
-<div class=choices id=topics></div><div id=questions></div><div id=answer aria-live=polite></div></section>
+<section id=referee hidden>
+<button class=plain id=changeTopic hidden>‹ All topics</button>
+<h2 id=prompt tabindex=-1>What happened?</h2>
+<div id=topics></div><div id=questions></div><div id=answer tabindex=-1></div></section>
 <section id=rules hidden><h2>August 2026 • Table rulings</h2><details><summary>References</summary><p>Applies to CMYK’s base game. The original English book disagrees on shared arrivals. Use <a href="https://iello.fr/athletes-de-compete-tatillon-repond-a-vos-questions/">IELLO FAQ 2.0, 28 August</a> for revised timing and individual rulings. Its 36 racer sections inform the profiles. I could verify the <a href="https://boardgamegeek.com/filepage/307679/how-to-play-magical-athlete">17 August file listing</a> but could not inspect that English PDF directly. This is a practical digest, not a page-by-page comparison.</p></details><details><summary>Effect order</summary><p>Finish the action before reactions. Apply prevention, replacement and movement modifiers as part of the action. Simultaneous effects go track first, active racer next, then clockwise. Fix teammate order at reveal. Recheck optional conditions when priority arrives.</p></details>
 <details><summary>Modifiers and movement</summary><p>Separate die face from distance. Combine modifiers into one move. Zero is stationary, negatives retreat. Rocket Scientist doubles before Coach adds. In Second Wind resolve competing move changes in turn order.</p></details>
 <details><summary>Rerolls</summary><p>Decide rerolls before result reactions. Only the retained face matters. Reroll events still matter. Finish Dicemonger’s step before rolling again.</p></details>
@@ -1679,7 +1703,7 @@ function updateLineup(added=false){
  el('badge').textContent=chosen.size||''
  el('quick').hidden=!chosen.size
  el('quick').textContent='Lineup ('+chosen.size+')'
- el('clear').disabled=!chosen.size
+ el('clear').hidden=page!=='checker'||!chosen.size
  el('hint').textContent=chosen.size+' selected'
  el('review').hidden=chosen.size<2
  el('review').textContent=matchupCount()
@@ -1768,7 +1792,9 @@ function personalGuide(guide,name,active){
 function live(){
  const field=el('field'),guide=el('turnGuide')
  const active=[...chosen].filter(n=>!out.has(n))
- el('raceStatus').textContent=chosen.size?active.length+' of '+chosen.size+' active · '+el('track').value:'Select racers to see turn reminders.'
+ el('raceStatus').textContent=chosen.size?active.length+' of '+chosen.size+' active · '+el('track').value:'Choose your racers to see what to do before, during and after each turn.'
+ el('raceBar').classList.toggle('empty',!chosen.size)
+ el('liveAsk').hidden=!chosen.size
  el('editRace').textContent=chosen.size?'Edit lineup':'Choose racers →'
  el('manage').hidden=!chosen.size
  el('restart').hidden=!out.size
@@ -1834,16 +1860,42 @@ function live(){
  }
 }
 el('restart').onclick=()=>{out.clear();live();el('manage').open=false}
+const topicIcons={
+ 'Passing':'M3 7h17l-4-4m4 4-4 4M21 17H4l4-4m-4 4 4 4',
+ 'Landing together':'M2 12h7l-3-3m3 3-3 3m16-3h-7l3-3m-3 3 3 3M12 4v16',
+ 'Roll or reroll':'M6 3h12q3 0 3 3v12q0 3-3 3H6q-3 0-3-3V6q0-3 3-3M7 7h.5M12 12h.5M17 17h.5',
+ 'Trip or recovery':'M4 20h16M12 16V4l-5 5m5-5 5 5',
+ 'Who goes first?':'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 7v5l4 2',
+ 'Loop or chain':'M4 10a8 8 0 0 1 15-2l-4-1m4 1 1-5M20 14a8 8 0 0 1-15 2l4 1m-4-1-1 5',
+ 'Finishing':'M5 21V4q4-2 7 0t7 0v10q-4 2-7 0t-7 0'
+}
+let browsing=false
+function setGuideMode(value){
+ browsing=value
+ if(page==='guide')render()
+}
+el('ask').onclick=()=>setGuideMode(false)
+el('browse').onclick=()=>setGuideMode(true)
+el('liveAsk').onclick=()=>{browsing=false;topic='';caseIndex=-1;resolveRule()}
+el('changeTopic').onclick=()=>{
+ const old=topic
+ topic='';caseIndex=-1;resolveRule()
+ Array.from(el('topics').children).find(b=>b.textContent===old)?.focus()
+}
 function resolveRule(){
  const choices=el('questions'),answer=el('answer')
+ el('referee').append(answer)
  choices.replaceChildren()
  answer.replaceChildren()
- for(const b of el('topics').children)b.setAttribute('aria-pressed',b.textContent===topic)
+ el('topics').hidden=!!topic
+ el('changeTopic').hidden=!topic
+ el('prompt').textContent=topic||'What happened?'
  if(!topic)return
  rulings[topic].forEach(([question,result],i)=>{
- const btn=option(choices,question,i===caseIndex,()=>{caseIndex=i;resolveRule();choices.children[i].focus({preventScroll:true});answer.scrollIntoView({block:'nearest'})})
+ const btn=option(choices,question,i===caseIndex,()=>{caseIndex=i;resolveRule();answer.focus({preventScroll:true});answer.scrollIntoView({block:'nearest'})})
  if(i!==caseIndex)return
- add(answer,'h3',question)
+ btn.after(answer)
+ add(answer,'h3','Ruling')
  add(answer,'p',result)
  for(const [label,url] of [['August FAQ','https://iello.fr/athletes-de-compete-tatillon-repond-a-vos-questions/'],['Second Wind rules','https://www.rulespal.com/magical-athlete-second-wind/rulebook']]){
  const a=add(answer,'a',label)
@@ -1853,7 +1905,11 @@ function resolveRule(){
  }
  })
 }
-for(const title of Object.keys(rulings))option(el('topics'),title,false,()=>{topic=topic===title?'':title;caseIndex=-1;resolveRule()})
+for(const title of Object.keys(rulings)){
+ const button=add(el('topics'),'button',title)
+ button.insertAdjacentHTML('afterbegin','<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+topicIcons[title]+'"/></svg>')
+ button.onclick=()=>{topic=title;caseIndex=-1;resolveRule();el('prompt').focus()}
+}
 
 function showNotes(rows,current){
  const sorted=[...rows].sort((a,b)=>order.indexOf(call(a)[0])-order.indexOf(call(b)[0]))
@@ -1957,8 +2013,12 @@ function render(){
  const q=normalize(el('query').value)
  const combo=page==='checker'
  if(page==='guide'){
- el('referee').hidden=!!q
- el('count').hidden=false
+ el('ask').setAttribute('aria-pressed',!browsing)
+ el('browse').setAttribute('aria-pressed',browsing)
+ el('referee').hidden=browsing
+ el('rules').hidden=el('filters').hidden=!browsing
+ el('count').hidden=!browsing
+ if(!browsing)return
  let total=0
  for(const node of el('rules').children){
  if(node.tagName==='H2'){node.hidden=!!q;continue}
@@ -2022,7 +2082,7 @@ tabs.forEach((t,i)=>t.onclick=()=>{filter=i;filterList()})
 function filterList(){
  const top=el('filters').getBoundingClientRect().top
  const header=document.querySelector('header').offsetHeight
- if(top<=header+1 && el('filters').style.position==='sticky')window.scrollTo(0,Math.max(0,el(page==='checker'?'lineup':'intro').getBoundingClientRect().bottom+scrollY-header))
+ if(top<=header+1 && el('filters').style.position==='sticky')window.scrollTo(0,Math.max(0,el(page==='guide'?'guideMode':'intro').getBoundingClientRect().bottom+scrollY-header))
  render()
 }
 el('ranking').onchange=filterList
@@ -2034,7 +2094,8 @@ function route(){
  if(dialog.open)dialog.close()
  page=['#checker','#guide','#live'].includes(location.hash)?location.hash.slice(1):'almanac'
  const guide=page==='guide',combo=page==='checker',race=page==='live'
- el('intro').hidden=race
+ el('intro').hidden=race||guide
+ el('guideMode').hidden=!guide
  el('live').hidden=!race
  el('rankInfo').hidden=page!=='almanac'||el('ranking').value==='name'
  el('rankMenu').hidden=page!=='almanac'
@@ -2042,7 +2103,7 @@ function route(){
  el('referee').hidden=!guide
  el('count').hidden=race
  el('title').textContent=race?'Live race':guide?'Rules & referee':combo?'Check combos':'Almanac'
- el('intro').textContent=race?'':guide?'Resolve a situation or search the reference below.':combo?'Pick racers from either edition.':'72 racers across two editions'
+ el('intro').textContent=race||guide?'':combo?'Pick racers from either edition.':'72 racers across two editions'
  el('lineup').hidden=!combo
  el('rules').hidden=!guide
  el('tabs').hidden=cards.hidden=guide||race
