@@ -165,7 +165,7 @@ header,#tabs,#lineup .row,dialog .row{flex-wrap:wrap}
 #answer a+a{margin-left:12px}
 #referee{padding-top:16px}
 #field button[aria-pressed=true]{background:var(--muted)}
-.portrait{width:3rem;height:3rem;flex:none;object-fit:contain;background:white;border-radius:10px}
+.portrait{width:3rem;height:3rem;flex:none;object-fit:cover;background:white;border-radius:10px}
 .entry span{flex:1}
 .grid button{display:flex;flex-direction:column;align-items:center;gap:4px;position:relative;font-size:.875rem;letter-spacing:-.015em;line-height:1.22;padding:8px 4px}
 .grid .portrait{width:3.5rem;height:3.5rem}
@@ -220,7 +220,7 @@ header,#tabs,#lineup .row,dialog .row{flex-wrap:wrap}
 <details><summary>Finale</summary><p>replay the top two from corner two for both prizes. Setup powers apply again. Other racers keep side points.</p></details>
 <details><summary>Swap meet</summary><p>simultaneously choose whether to replace your racer with a draw at the same position. Skip setup effects, retain eligibility for end effects.</p></details>
 <details><summary>Time imp</summary><p>eliminate the triggerer and bring them back as an extra next race. Mush keeps accumulated powers.</p></details>
-<h2>Evidence &amp; limits</h2><details><summary>Overview</summary><p>Skills are condensed mechanics. Tips and matchup notes include deductions, especially across boxes. Use the linked books to adjudicate. The checker matches listed patterns only. It cannot see positions, turn order, twists or copied abilities. Add a copied power’s owner as a proxy when checking possible reactions. This will not model duplicate powers.</p></details><details><summary>References</summary><p><a href="https://gamers-hq.de/media/pdf/g0/6d/14/How-to-play-MAGICAL-ATHLETE.pdf#page=21">Earlier English rules</a> · <a href="https://www.rulespal.com/magical-athlete-second-wind/rulebook">Second Wind rules transcription</a> · <a href="https://magicalathlete.org/racers/">Roster cross-check</a> · <a href="https://boardgamegeek.com/thread/3577490/scoocher-and-suckerfish-interaction-question">Wild scoring discussion</a></p></details></section></main>
+<h2>Evidence &amp; limits</h2><details><summary>Racer artwork</summary><p>Portraits sourced from <a href="https://johnnlds.github.io/Magical-Athlete-Racers/">Johnnlds’ Magical Athlete Racers</a>.</p></details><details><summary>Overview</summary><p>Skills are condensed mechanics. Tips and matchup notes include deductions, especially across boxes. Use the linked books to adjudicate. The checker matches listed patterns only. It cannot see positions, turn order, twists or copied abilities. Add a copied power’s owner as a proxy when checking possible reactions. This will not model duplicate powers.</p></details><details><summary>References</summary><p><a href="https://gamers-hq.de/media/pdf/g0/6d/14/How-to-play-MAGICAL-ATHLETE.pdf#page=21">Earlier English rules</a> · <a href="https://www.rulespal.com/magical-athlete-second-wind/rulebook">Second Wind rules transcription</a> · <a href="https://magicalathlete.org/racers/">Roster cross-check</a> · <a href="https://boardgamegeek.com/thread/3577490/scoocher-and-suckerfish-interaction-question">Wild scoring discussion</a></p></details></section></main>
 <script>
 const roster=[
  [
@@ -1477,7 +1477,7 @@ function portrait(parent,name){
  img.className='portrait'
  img.alt=''
  img.loading='lazy'
- img.src=portraitPath(name)
+ img.src=portraitPath(name)+'?v=johnnlds1'
  parent.prepend(img)
 }
 function matchupCount(){
