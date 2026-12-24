@@ -172,7 +172,11 @@ header,#tabs,#lineup .row,dialog .row{flex-wrap:wrap}
 .grid [aria-pressed=true]::after{content:"✓";position:absolute;right:4px;top:4px;background:white;color:var(--ink);width:19px;height:19px;border-radius:50%;font-size:14px;line-height:19px}
 #picks button{display:flex;align-items:center;gap:6px}
 #picks .portrait{width:28px;height:28px;border-radius:6px}
-#bio>.portrait{float:right;margin:0 0 8px 10px;width:4rem;height:4rem}
+.profileTitle{display:flex;flex-direction:row-reverse;align-items:center;justify-content:space-between;gap:16px}
+.profileTitle .portrait{width:clamp(112px,30vw,148px);height:auto;aspect-ratio:1;object-fit:contain}
+@media(max-width:359px){.profileTitle{flex-direction:column;align-items:flex-start;gap:12px}}
+#dismiss{padding:0 8px;border-radius:6px}
+.pointer #dismiss:focus{outline:none}
 #bio h3{clear:both}
 @media(max-width:359px){.entry{padding-inline:10px}}
 </style>
@@ -1469,15 +1473,15 @@ function verdict(rows){
  if(kinds.includes('loop'))return 'No automatic win. Stop the loop after one cycle.'
  return 'No guaranteed win found'
 }
-function portraitPath(name){
- return 'racers/'+normalize(name.normalize('NFD'))+'.webp'
+function portraitPath(name,large=false){
+ return (large?'profiles/':'racers/')+normalize(name.normalize('NFD'))+'.webp'
 }
-function portrait(parent,name){
+function portrait(parent,name,large=false){
  const img=document.createElement('img')
  img.className='portrait'
  img.alt=''
- img.loading='lazy'
- img.src=portraitPath(name)+'?v=johnnlds1'
+ img.loading=large?'eager':'lazy'
+ img.src=portraitPath(name,large)+'?v=johnnlds1'
  parent.prepend(img)
 }
 function matchupCount(){
@@ -1618,6 +1622,8 @@ function showNotes(rows,current){
  add(detail,'p',row.at(-1))
  }
 }
+document.addEventListener('pointerdown',()=>dialog.classList.add('pointer'),true)
+document.addEventListener('keydown',()=>dialog.classList.remove('pointer'),true)
 function openSheet(name){
  if(dialog.open)historyStack.at(-1).scroll=dialog.scrollTop
  else historyStack=[]
@@ -1632,9 +1638,15 @@ function drawSheet(){
  el('back').textContent='← '+(historyStack.at(-2)?.name||'Results')
  const select=el('selectRacer')
  select.parentElement.hidden=!r
- if(r)portrait(bio,name)
- add(bio,'small',r?r.box:'Race lineup')
- add(bio,'h2',name||'Results').id='racerName'
+ let heading=bio
+ if(r){
+ const title=add(bio,'div','')
+ title.className='profileTitle'
+ portrait(title,name,true)
+ heading=add(title,'div','')
+ }
+ add(heading,'small',r?r.box:'Race lineup')
+ add(heading,'h2',name||'Results').id='racerName'
  if(r){
  add(bio,'h3','Ability')
  add(bio,'p',r.skill)
