@@ -169,7 +169,15 @@ header,#tabs,#lineup .row,dialog .row{flex-wrap:wrap}
 #startRace{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
 #live .row{flex-wrap:wrap;margin:8px 0;gap:0 8px}
 
-#turnGuide{max-width:70ch}
+#raceTabs{display:flex;overflow-x:auto;gap:4px;scrollbar-width:thin;max-width:70ch}
+#raceTabs button{display:flex;align-items:center;gap:7px;flex:none;background:#e4e8ee;color:var(--muted);padding:9px 12px;border-radius:12px 12px 0 0;border:0;border-top:4px solid transparent}
+#raceTabs .portrait{width:32px;height:32px;border-radius:7px}
+#raceTabs [aria-selected=true]{background:white;border-color:var(--accent);color:var(--ink)}
+#turnGuide{max-width:70ch;background:white;padding:16px;border-radius:0 0 12px 12px;margin-bottom:12px}
+#turnGuide:empty{display:none}
+#turnGuide section:last-child{margin-bottom:0}
+#turnGuide section:last-child p:last-child{border-bottom:0}
+#turnGuide h2{margin-top:0}
 #turnGuide section{margin:0 0 20px}
 #turnGuide h2{margin-bottom:6px}
 #turnGuide p{padding:10px 0;border-bottom:var(--line)}
@@ -256,7 +264,7 @@ header,#tabs,#lineup .row,dialog .row{flex-wrap:wrap}
 <p id=count></p><div id=cards></div>
 <section id=live hidden>
 <div class=row><span id=raceStatus></span><a id=editRace href="#checker">Edit lineup</a></div>
-<div id=turnGuide></div>
+<div id=raceTabs role=tablist aria-label="Racer perspective"></div><div id=turnGuide role=tabpanel tabindex=0></div>
 <details id=manage><summary>Finish or restore racers</summary><p>Tap a racer to hide their reminders. Tap again to restore them.</p><div class=choices id=field></div><button id=restart>Restore everyone</button></details>
 <a href="#guide">Ask the referee →</a>
 </section>
@@ -1691,6 +1699,53 @@ const basics={
  during:'Resolve track effects first, then the active racer, then the others clockwise.',
  after:'Finish any remaining effects, then pass the turn clockwise.'
 }
+let perspective=''
+const rivalTips={
+ 'Stunner':'If you’re on Stunner’s space or one space away, every roll you make is a 1.',
+ 'Copycat':'If you’re leading, Copycat can use your power. Check again when the lead changes.',
+ 'Nemesis':'Let Nemesis roll alongside your main roll. If the dice match, Nemesis moves that far after you.',
+ 'The Hose':'After The Hose takes a turn, check its roll. If you’re ahead by that many spaces or fewer, you trip. Sharing its space is safe.',
+ 'Skipper':'If your final main roll is 1, Skipper takes the next turn.',
+ 'Gunk':'Subtract 1 from your main move. Keep the die face unchanged.',
+ 'Inchworm':'If you keep a main roll of 1, you lose the whole move and Inchworm moves one space.',
+ 'Coach':'Add 1 to your main move if you share Coach’s space.',
+ 'Banana':'Crossing Banana in either direction trips you, even if you jump over Banana.',
+ 'Baba Yaga':'You trip if you land with Baba Yaga or Baba Yaga lands with you. Arriving together is safe.',
+ 'Stickler':'Count your spaces before the finish. If you overshoot, your move is cancelled.',
+ 'Le Saboteur':'A main roll of 3 sends you backwards, including any bonuses.',
+ 'Lackey':'If you keep a main roll of 6, let Lackey move two spaces before you move.',
+ 'Scoocher':'Each time your power resolves, give Scoocher a one-space move.',
+ 'Romantic':'If your landing creates a pair, Romantic moves two. Simultaneous arrivals don’t count.'
+}
+function personalGuide(guide,name,active){
+ const group=title=>{
+ const section=add(guide,'section','')
+ add(section,'h2',title)
+ return section
+ }
+ const line=(section,label,text)=>{
+ const row=add(section,'p','')
+ add(row,'strong',label+' ')
+ row.append(text)
+ }
+ for(const [phase,items] of turnGuide([name])){
+ if(items.length)add(group(phaseLabels[phase]),'p',items[0][1])
+ }
+ add(group('Good to know'),'p',racers.find(r=>r.name===name).tip)
+ const [ally,benefit,rival,danger]=guideData[name]
+ const others=new Set(active.filter(n=>n!==name))
+ const notes=check(new Set(active),el('track').value).filter(row=>row.slice(0,-1).includes(name)||row[0]==='Wild Wilds'&&['Scoocher','Suckerfish'].includes(name))
+ let watch
+ for(const row of notes){
+ const names=row.slice(0,-1).filter(n=>n!==name)
+ line(watch??=group('In this lineup'),names.join(' + '),call(row)[1])
+ if(names.length===1)others.delete(names[0])
+ }
+ for(const other of others){
+ const tip=other===ally?benefit:other===rival?danger:rivalTips[other]
+ if(tip)line(watch??=group('In this lineup'),other,tip)
+ }
+}
 function live(){
  const field=el('field'),guide=el('turnGuide')
  const active=[...chosen].filter(n=>!out.has(n))
@@ -1705,11 +1760,47 @@ function live(){
  live()
  field.children[[...chosen].indexOf(name)].focus({preventScroll:true})
  })
+ const strip=el('raceTabs')
+ strip.replaceChildren()
  guide.replaceChildren()
+ guide.removeAttribute('aria-labelledby')
+ if(!active.includes(perspective))perspective=''
  if(!active.length){
  if(chosen.size)add(guide,'p','All racers are out. Restore racers below to start again.')
  return
  }
+ const choices=['',...active]
+ function display(name,focus=false){
+ perspective=name
+ const selected=choices.indexOf(name)
+ Array.from(strip.children).forEach((b,i)=>{
+ b.setAttribute('aria-selected',i===selected)
+ b.tabIndex=i===selected?0:-1
+ })
+ const tab=strip.children[selected]
+ if(focus)tab.focus({preventScroll:true})
+ const x=tab.getBoundingClientRect().left-strip.getBoundingClientRect().left
+ if(x<0||x+tab.offsetWidth>strip.clientWidth)strip.scrollLeft+=x-(strip.clientWidth-tab.offsetWidth)/2
+ guide.setAttribute('aria-labelledby',tab.id)
+ guide.replaceChildren()
+ if(name)personalGuide(guide,name,active)
+ else overview()
+ }
+ choices.forEach((name,i)=>{
+ const b=add(strip,'button',name||'All')
+ b.id='perspective-'+i
+ b.setAttribute('role','tab')
+ b.setAttribute('aria-controls','turnGuide')
+ if(name)portrait(b,name)
+ b.onclick=()=>display(name,true)
+ b.onkeydown=e=>{
+ const n=choices.length
+ const next={ArrowLeft:(i+n-1)%n,ArrowRight:(i+1)%n,Home:0,End:n-1}[e.key]
+ if(typeof next==='number'){e.preventDefault();display(choices[next],true)}
+ }
+ })
+ display(perspective)
+ function overview(){
  for(const [key,items] of turnGuide(active)){
  if(!items.length&&!basics[key])continue
  const section=add(guide,'section','')
@@ -1719,6 +1810,7 @@ function live(){
  const line=add(section,'p','')
  add(line,'strong',name+' ')
  line.append(text)
+ }
  }
  }
 }
