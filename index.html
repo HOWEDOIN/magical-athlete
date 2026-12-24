@@ -165,17 +165,7 @@ header,#tabs,#lineup .row,dialog .row{flex-wrap:wrap}
 #answer a+a{margin-left:12px}
 #referee{padding-top:16px}
 #field button[aria-pressed=true]{background:var(--muted)}
-/* Each icon uses a measured region of one of two illustration sheets. */
-.portrait{width:3rem;height:3rem;flex:none;display:grid;place-items:center;background:white;border-radius:10px;overflow:hidden}
-.portrait::before{content:"";width:var(--w);height:var(--h);background:var(--sheet-url) var(--pos) / var(--size) no-repeat}
-.originalArt{--sheet-url:url("original.webp")}
-.windArt{--sheet-url:url("wind.webp")}
-.portrait[data-shape="Party Pooper"]::before{clip-path:polygon(0 0,100% 0,100% 85%,44% 85%,44% 100%,0 100%)}
-.portrait[data-shape="The Hose"]::before{clip-path:polygon(0 0,100% 0,100% 45%,90% 45%,90% 100%,0 100%)}
-.portrait[data-shape="Understudy"]::before{clip-path:polygon(14% 0,100% 0,100% 100%,0 100%,0 50%,14% 40%)}
-.portrait[data-shape="Icarus"]::before{clip-path:polygon(0 0,100% 0,100% 80%,12% 100%,12% 78%,0 72%)}
-.portrait[data-shape="Hog Knight"]::before{clip-path:polygon(0 0,100% 0,100% 100%,10% 100%,10% 60%,0 40%)}
-.portrait[data-shape="Gloth"]::before{clip-path:polygon(0 0,94% 0,94% 55%,100% 60%,100% 100%,0 100%)}
+.portrait{width:3rem;height:3rem;flex:none;object-fit:contain;background:white;border-radius:10px}
 .entry span{flex:1}
 .grid button{display:flex;flex-direction:column;align-items:center;gap:4px;position:relative;font-size:.875rem;letter-spacing:-.015em;line-height:1.22;padding:8px 4px}
 .grid .portrait{width:3.5rem;height:3.5rem}
@@ -1479,92 +1469,16 @@ function verdict(rows){
  if(kinds.includes('loop'))return 'No automatic win. Stop the loop after one cycle.'
  return 'No guaranteed win found'
 }
-const iconBounds={
-"Alchemist":[0, 0, 202, 228],
-"Baba Yaga":[202, 0, 226, 228],
-"Banana":[428, 0, 184, 228],
-"Blimp":[612, 0, 222, 228],
-"Centaur":[834, 0, 212, 228],
-"Cheerleader":[1046, 0, 208, 228],
-"Coach":[0, 228, 204, 221],
-"Copycat":[204, 228, 216, 221],
-"Dicemonger":[420, 228, 190, 221],
-"Duelist":[610, 228, 222, 221],
-"Egg":[832, 228, 212, 221],
-"Flip Flop":[1044, 228, 210, 221],
-"Genius":[0, 449, 190, 222],
-"Gunk":[190, 449, 201, 222],
-"Hare":[391, 449, 216, 222],
-"Heckler":[607, 449, 219, 222],
-"Huge Baby":[826, 449, 215, 222],
-"Hypnotist":[1041, 449, 213, 222],
-"Inchworm":[0, 671, 208, 210],
-"Lackey":[208, 671, 183, 210],
-"Leaptoad":[391, 671, 213, 210],
-"Legs":[604, 671, 243, 210],
-"Lovable Loser":[847, 671, 198, 210],
-"M.O.U.T.H.":[1045, 671, 209, 210],
-"Magician":[0, 881, 201, 188],
-"Mastermind":[201, 881, 195, 188],
-"Party Animal":[396, 881, 231, 188],
-"Rocket Scientist":[627, 878, 198, 191],
-"Romantic":[825, 881, 210, 188],
-"Scoocher":[1035, 881, 219, 188],
-"Sisyphus":[0, 1069, 204, 185],
-"Skipper":[204, 1069, 201, 185],
-"Stickler":[405, 1069, 191, 185],
-"Suckerfish":[596, 1069, 228, 185],
-"Third Wheel":[824, 1069, 195, 185],
-"Twin":[1019, 1069, 235, 185],
-"Bite Mark":[0, 0, 214, 215],
-"Blunderdog":[218, 0, 199, 215],
-"Cheatah":[417, 0, 211, 215],
-"Critic":[628, 0, 202, 215],
-"Diva":[830, 0, 212, 215],
-"Doppelgängster":[1042, 0, 212, 215],
-"Gloth":[0, 215, 214, 210],
-"Hog Knight":[214, 215, 203, 210],
-"Hopfrog":[417, 215, 210, 210],
-"Hotel":[627, 215, 202, 210],
-"Icarus":[831, 215, 211, 210],
-"Kingtripper":[1045, 215, 209, 210],
-"Kraken":[0, 425, 222, 210],
-"Le Saboteur":[222, 425, 188, 210],
-"Magical Athlete":[410, 425, 220, 210],
-"Mr. Dice Guy":[630, 425, 200, 210],
-"Mole":[830, 425, 214, 210],
-"Mush":[1044, 425, 210, 210],
-"Nemesis":[0, 635, 208, 211],
-"Nepo Baby":[208, 635, 200, 211],
-"<NULL>":[408, 635, 206, 211],
-"Overtaker":[614, 635, 239, 211],
-"Party Pooper":[853, 635, 185, 225],
-"Penguin":[1038, 635, 216, 211],
-"Re-Runner":[0, 846, 200, 205],
-"Show-Off":[200, 846, 214, 205],
-"Soulmate":[414, 846, 203, 205],
-"Speed Demon":[617, 846, 213, 205],
-"Spoilsport":[830, 847, 211, 204],
-"Stepdad":[1041, 846, 213, 205],
-"Streaker":[0, 1051, 203, 203],
-"Stunner":[203, 1051, 212, 203],
-"Switcharoo":[415, 1051, 210, 203],
-"Tail":[625, 1051, 197, 203],
-"The Hose":[822, 1051, 217, 203],
-"Understudy":[1027, 1051, 227, 203]
+function portraitPath(name){
+ return 'racers/'+normalize(name.normalize('NFD'))+'.webp'
 }
 function portrait(parent,name){
- const [x,y,w,h]=iconBounds[name]
- const icon=document.createElement('i')
- icon.className='portrait '+(racers.find(r=>r.name===name).box==='Original'?'originalArt':'windArt')
- icon.dataset.shape=name
- icon.setAttribute('aria-hidden','true')
- const scale=90/Math.max(w,h)
- icon.style.setProperty('--w',w*scale+'%')
- icon.style.setProperty('--h',h*scale+'%')
- icon.style.setProperty('--pos',100*x/(1254-w)+'% '+100*y/(1254-h)+'%')
- icon.style.setProperty('--size',125400/w+'% '+125400/h+'%')
- parent.prepend(icon)
+ const img=document.createElement('img')
+ img.className='portrait'
+ img.alt=''
+ img.loading='lazy'
+ img.src=portraitPath(name)
+ parent.prepend(img)
 }
 function matchupCount(){
  return hits.length+' matchup note'+(hits.length===1?'':'s')
