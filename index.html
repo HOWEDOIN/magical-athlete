@@ -28,9 +28,18 @@ aside .row,aside p{padding:0 16px}
 @font-face{font-family:GameTitle;src:local("GT Flaire Black"),local("GT Flaire Bold"),local("GT Flaire")}
 .logo{font:400 1.5rem/1.04 GameTitle,Bowlby,sans-serif;letter-spacing:-.035em;text-transform:uppercase;transform:skew(-6deg);color:var(--accent);max-width:8ch}
 #quick{flex:none}
-.verdict{font-weight:700;font-size:1.3125rem;line-height:1.25;margin:16px 0 6px}
+#bio>.lineupInfo{color:var(--muted);font-size:.9375rem;margin:0 0 4px}
+#bio>.checkInfo{border:0;margin-top:8px;color:var(--muted)}
+.checkInfo summary{min-height:44px}
+#bio>.noteSection{font-size:1rem;margin:14px 0 0;padding:8px 12px;background:var(--bg);border-radius:6px}
+#bio>.noteSection.priority{background:#ffede6;color:#912819}
+@media(max-width:26rem){
+ #bio>#racerName{font-size:1.25rem}
+ .noteGroup{gap:4px 6px}
+ .noteRacer{font-size:.9375rem;gap:6px}
+}
 .note small{letter-spacing:.04em;color:#165e58}
-.note small.risk,.verdict.risk{color:#a22b1a}
+.note small.risk{color:#a22b1a}
 .note p{margin:5px 0}
 .note details{border:0;padding:0;color:var(--muted);font-size:1rem}
 .note summary{padding:8px 0}
@@ -135,6 +144,10 @@ footer{bottom:0;border:0;border-top:var(--line);padding-bottom:max(12px,env(safe
 .noteRacer{padding:0;border:0;text-align:left;color:var(--ink);overflow-wrap:anywhere}
 .noteRacer .portrait{width:36px;height:36px;border-radius:8px}
 .noteRacer:hover{text-decoration:underline}
+@media(max-width:30rem){
+ .noteHead{flex-direction:column;align-items:flex-start;gap:4px}
+ .noteRacer .portrait{width:30px;height:30px}
+}
 .noteHead small{font-size:.75rem;background:#e6f4ef;padding:4px 8px;border-radius:6px}
 .noteHead small.risk{background:#ffede6}
 .noteHead small.neutral{background:var(--bg);color:var(--muted)}
@@ -1598,7 +1611,7 @@ const calls={
  "Kraken|Romantic":["rule", "Kraken brings the group in together. Don’t give Romantic a move for meetings within that group."],
  "Le Saboteur|Show-Off":["trap", "If Show-Off rolls a 3, a successful total sends them backwards. Check every die before moving."],
  "Magical Athlete|Le Saboteur":["rule", "On a 3, Magical Athlete still warps and trips racers. Le Saboteur can’t reverse a warp."],
- "Mr. Dice Guy|Le Saboteur":["trap", "Look at all six dice. Even an unused 3 sends Mr. Dice Guy backwards."],
+ "Mr. Dice Guy|Le Saboteur":["trap", "Check all six dice. Any 3 sends Mr. Dice Guy backwards, even if you chose a different number."],
  "Mole|Lackey":["counter", "Mole can take six without rolling. That denies Lackey two free steps."],
  "Mush|Switcharoo":["edge", "Switcharoo can take control of Mush and all its collected powers. Check the collection before trading."],
  "Nemesis|Stunner":["edge", "If Stunner forces both rollers to get 1, Nemesis can match automatically. Resolve the other racer first."],
@@ -1614,7 +1627,7 @@ const calls={
  "Spoilsport|Cheerleader":["counter", "Cheerleader can pull Spoilsport close enough to prevent cancellation. Get the gap below five before Spoilsport’s turn."],
  "Stepdad|Doppelgängster":["counter", "Stepdad gets no points for an intercepted finish. Assign a new beneficiary after the elimination."],
  "Streaker|Banana":["trade", "Streaker can score for crossing Banana, but will trip. Take the point only if you can afford the lost move."],
- "Stunner|Skipper":["edge", "Skipper can keep taking extra turns on forced ones. Check the distance to Stunner again before each roll."],
+ "Stunner|Skipper":["edge", "Before each roll, check Skipper’s distance from Stunner. On the same space or one space away, Skipper rolls a forced 1 and gets another turn."],
  "Switcharoo|Speed Demon":["rule", "After a trade, use the new player’s score for Speed Demon. Check the bonus before swapping."],
  "Tail|Banana":["trap", "Tail can land right behind Banana. Decline the warp if the next move would cross Banana and trip you."],
  "The Hose|Stunner":["counter", "Near Stunner, The Hose can reach only one space ahead. Check who is directly in front."],
@@ -1661,7 +1674,7 @@ const calls={
  "Wild Wilds":["score", "Scoocher and Suckerfish might revisit the point space via the backward arrow. Before racing on Wild Wilds, agree whether to limit repeat scoring. Any cap is a house rule."]
 }
 const labels={
- lock:'Turns may get stuck',finish:'Possible finish',chain:'Possible chain',score:'Scoring dispute',loop:'Stop after one cycle',
+ lock:'Turn lock',loop:'Stop after one cycle',score:'Scoring dispute',finish:'Possible finish',chain:'Possible chain',
  trap:'Watch out',counter:'Counter',edge:'Advantage',trade:'Trade-off',rule:'How to play'
 }
 const order=Object.keys(labels)
@@ -1926,13 +1939,14 @@ function showNotes(rows,current){
  for(const row of sorted){
  const note=add(bio,'div','')
  note.className='note'
- const group=row.slice(0,-1).filter(n=>n!==current)
+ const trackNote=row[0]==='Wild Wilds'
+ const group=(trackNote?['Scoocher','Suckerfish']:row.slice(0,-1)).filter(n=>n!==current)
  const head=add(note,'div','')
  head.className='noteHead'
  const names=add(head,'div','')
  names.className='noteGroup'
  group.forEach((n,i)=>{
- if(i)names.append('+')
+ if(i){const plus=add(names,'span','+');plus.setAttribute('aria-hidden','true')}
  if(!racers.some(r=>r.name===n)){add(names,'strong',n);return}
  const link=add(names,'button',n)
  link.className='noteRacer'
@@ -1940,9 +1954,9 @@ function showNotes(rows,current){
  link.onclick=()=>openSheet(n)
  })
  const [kind,action]=call(row)
- const label=add(head,'small',labels[kind])
+ const label=add(head,'small',trackNote?'Wild Wilds · scoring':labels[kind])
  if(kind==='rule'||kind==='trade')label.className='neutral'
- else if(kind!=='edge')label.className='risk'
+ else if(kind!=='edge'&&kind!=='finish')label.className='risk'
  add(note,'p',action)
  const detail=add(note,'details','')
  add(detail,'summary',scenarios.includes(row)?'See the example':'Why this happens')
@@ -1960,7 +1974,7 @@ function drawSheet(){
  const r=racers.find(r=>r.name===name)
  bio.replaceChildren()
  el('back').hidden=historyStack.length<2
- el('back').textContent='← '+(historyStack.at(-2)?.name||'Results')
+ el('back').textContent='← '+(historyStack.at(-2)?.name||'Matchup notes')
  const select=el('selectRacer')
  select.parentElement.hidden=!r
  if(r){
@@ -1995,18 +2009,36 @@ function drawSheet(){
  select.onclick=()=>{toggle(name);sync();if(page==='checker')render();if(page==='live')live()}
  sync()
  }else{
- add(bio,'small','Race lineup')
- add(bio,'h2','Results').id='racerName'
+ add(bio,'h2','Matchup notes').id='racerName'
+ add(bio,'p',chosen.size+' racer'+(chosen.size===1?'':'s')+' · '+el('track').value).className='lineupInfo'
+ const urgent=hits.filter(row=>['lock','loop','score'].includes(call(row)[0]))
+ const remaining=hits.filter(row=>!urgent.includes(row))
+ if(urgent.length){
+ add(bio,'h3','Before you race').className='noteSection priority'
+ showNotes(urgent)
+ if(remaining.length)add(bio,'h3','During the race').className='noteSection'
+ }
+ showNotes(remaining)
+ if(!hits.length){
+ add(bio,'h3','No matchup notes yet')
+ add(bio,'p','We haven’t documented an interaction for these racers on this track. Open a racer’s profile to check their ability, or try a different lineup.')
+ const picks=add(bio,'div','')
+ picks.className='noteGroup'
+ for(const n of chosen){
+ const link=add(picks,'button',n)
+ link.className='noteRacer'
+ portrait(link,n)
+ link.onclick=()=>openSheet(n)
+ }
+ }else{
+ const info=add(bio,'details','')
+ info.className='checkInfo'
+ add(info,'summary','Can anyone force a win?')
+ add(info,'p',verdict(hits))
  const count=specialCount(hits)
- add(bio,'p',count+' special combo'+(count===1?'':'s')+' · '+matchupCount())
- add(bio,'p',verdict(hits)).className='verdict'
- if(hits.length){
- if(hits.some(row=>call(row)[0]==='lock'))add(bio,'p','Agree on how to stop a repeating turn before you race.')
- else if(hits.some(row=>row[0]==='Scoocher'&&row[1]==='Suckerfish'&&row.length===3))add(bio,'p','If you want to avoid a race that could end in one turn, swap out Scoocher or Suckerfish.')
- showNotes(hits)
- }else add(bio,'p','We haven’t documented this combination. That leaves the outcome open.')
- add(bio,'p','Special combos count distinct groups that can cause a quick finish, a chain, a loop, stalled turns or a scoring dispute.').className='caveat'
- add(bio,'p','Only listed interactions are checked. Positions, turn order, twists and copied powers can change the outcome.').className='caveat'
+ if(count)add(info,'p',count+(count===1?' group has':' groups have')+' a possible finish, chain, loop or scoring issue. These effects depend on race conditions.')
+ add(info,'p','Only documented interactions are checked. Positions, turn order, twists and copied powers can change the outcome.')
+ }
  }
  if(!dialog.open)dialog.showModal()
  bio.focus({preventScroll:true})
