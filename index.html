@@ -97,13 +97,22 @@ input::placeholder{color:var(--muted)}
 #clear{min-width:44px;margin-left:auto}
 #track{appearance:none;-webkit-appearance:none;font-weight:bold;min-height:46px;padding:8px 30px 8px 10px;width:100%}
 #tray{position:fixed;z-index:2;inset:auto 0 0 var(--rail);background:white;border-top:var(--line);box-shadow:0 -4px 16px #18243b0d;padding-bottom:env(safe-area-inset-bottom)}
-.trayBody{max-width:1080px;margin:auto;padding:8px var(--gutter);display:grid;gap:6px}
+.trayBody{grid-template-columns:minmax(0,1fr);max-width:1080px;margin:auto;padding:8px var(--gutter);display:grid;gap:6px}
 #picks{display:flex;gap:8px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;min-width:0}
 #picks button{flex:none;white-space:nowrap;max-width:none}
 #tray .row{flex-wrap:wrap;gap:4px 12px}
 #clear:not(:disabled){color:var(--accent)}
 #hint{font-size:.94rem;font-weight:700}
-#review{margin-left:auto;border:none;background:var(--ink);color:white}
+#review,#startRace,#live .raceAction{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 14px;border-radius:10px;font-weight:700;text-decoration:none;line-height:1.25}
+#startRace,#live .raceAction{background:white;color:var(--ink);border:1px solid #9daabc}
+#liveAsk{margin-top:14px}
+#review{border:none;background:var(--ink);color:white}
+#noteTotal{background:white;color:var(--ink);border-radius:12px;min-width:1.5rem;padding:2px 6px;font-size:.875rem}
+#hint{margin-right:auto;color:var(--muted)}
+@media(hover:hover){
+ #startRace:hover,#live .raceAction:hover{background:#edf1f5;border-color:var(--ink)}
+ #review:hover{background:#304462}
+}
 
 @media(min-width:1100px){.trayBody{grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center}}
 #picks button{background:#eef1f6;border:0;padding:5px 10px}
@@ -186,7 +195,7 @@ header,#tabs,dialog .row{flex-wrap:wrap}
 .choices{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
 .choices button{flex:1 0 auto;overflow-wrap:anywhere}
 .choices button[aria-pressed=true],#questions button[aria-pressed=true]{background:var(--ink);color:white}
-#startRace{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+
 #live .row{flex-wrap:wrap;margin:8px 0;gap:0 8px}
 
 #raceTabs{display:flex;overflow-x:auto;gap:4px;scrollbar-width:thin;max-width:70ch}
@@ -224,12 +233,12 @@ main:has(#guideMode:not([hidden])){max-width:calc(42rem + 2 * var(--gutter))}
 #live #raceBar{max-width:70ch}
 #live #raceBar.empty{display:block;margin:18px 0;max-width:32rem}
 #raceBar.empty #raceStatus{display:block;color:var(--muted)}
-#live #raceBar.empty a{margin-top:16px;display:inline-flex;align-items:center;padding:12px 20px;background:var(--accent);color:white;border-radius:10px;text-decoration:none;font-weight:bold}
+#live #raceBar.empty a{margin-top:16px;border:0;display:inline-flex;align-items:center;padding:12px 20px;background:var(--accent);color:white;border-radius:10px;text-decoration:none;font-weight:bold}
 @media(max-width:23rem){#filters:has(#lineup:not([hidden])) .search{flex-basis:8rem}}
 
 #answer:not(:empty){background:#fff7f4;border-left:4px solid var(--accent);padding:12px 16px;margin:0}
 #answer p{margin-top:6px}
-#answer a,#live a{display:inline-block;line-height:1.5;padding:10px 0;min-height:44px}
+#answer a{display:inline-block;line-height:1.5;padding:10px 0;min-height:44px}
 #answer a+a{margin-left:12px}
 #referee{padding-top:16px}
 #field button[aria-pressed=true]{background:var(--muted)}
@@ -295,7 +304,7 @@ main:has(#guideMode:not([hidden])){max-width:calc(42rem + 2 * var(--gutter))}
 <div id=guideMode hidden role=group aria-label="Rules view"><button id=ask aria-pressed=true>Ask the referee</button><button id=browse aria-pressed=false>Rulebook</button></div>
 <section id=tray hidden aria-label="Selected lineup"><div class=trayBody>
 <div id=picks role=group aria-label="Selected racers. Scroll horizontally to see more."></div>
-<div class=row><span id=hint aria-live=polite></span><a id=startRace href="#live">Live race →</a><button id=review>Results</button></div>
+<div class=row><span id=hint aria-live=polite></span><a id=startRace href="#live"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h5l3-8 4 16 2-8h4"/></svg>Live race</a><button id=review><span class=desktopOnly>View matchup notes</span><span class=mobileOnly>Notes</span><span id=noteTotal></span></button></div>
 </div></section>
 <div id=filters><div class=tools><label class=search><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6"/></svg><input type=search id=query aria-label="Search"></label>
 <div id=lineup hidden><select id=track aria-label="Race track"><option>Any track</option><option>Mild Mile</option><option>Wild Wilds</option><option>Twisty Twirl</option><option>Whirly World</option></select></div>
@@ -304,10 +313,10 @@ main:has(#guideMode:not([hidden])){max-width:calc(42rem + 2 * var(--gutter))}
 <details id=rankInfo hidden><summary>How rankings work</summary><p>Tiers use average points per race. First-place rate shows how often a racer wins. <a href="https://magicalathlete.org/tier-list/" target="_blank" rel="noopener">MagicalAthlete.org</a> · 197,092 simulated races with 4–6 racers across four tracks, November 2026.</p></details>
 <div class=row><p id=count></p><button id=clear hidden class=plain>Clear lineup</button></div><div id=cards></div>
 <section id=live hidden>
-<div class=row id=raceBar><span id=raceStatus></span><a id=editRace href="#checker">Edit lineup</a></div>
+<div class=row id=raceBar><span id=raceStatus></span><a id=editRace class=raceAction href="#checker">Edit lineup</a></div>
 <div id=raceTabs role=tablist aria-label="Racer perspective"></div><div id=turnGuide role=tabpanel tabindex=0></div>
 <details id=manage><summary>Finish or restore racers</summary><p>Tap a racer to hide their reminders. Tap again to restore them.</p><div class=choices id=field></div><button id=restart>Restore everyone</button></details>
-<a id=liveAsk href="#guide">Ask the referee →</a>
+<a id=liveAsk class=raceAction href="#guide">Ask the referee</a>
 </section>
 <section id=referee hidden>
 <button class=plain id=changeTopic hidden>‹ All topics</button>
@@ -1706,7 +1715,8 @@ function updateLineup(added=false){
  el('clear').hidden=page!=='checker'||!chosen.size
  el('hint').textContent=chosen.size+' selected'
  el('review').hidden=chosen.size<2
- el('review').textContent=matchupCount()
+ el('noteTotal').textContent=hits.length
+ el('review').setAttribute('aria-label','View matchup notes, '+matchupCount())
  el('review').setAttribute('aria-live','polite')
 }
 function toggle(name){
