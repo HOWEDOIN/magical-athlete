@@ -56,6 +56,12 @@ input::placeholder{color:var(--muted)}
 #tabs button,.plain,.link{border:0;border-radius:0;background:transparent;padding:0}
 #tabs button{color:var(--muted);border-bottom:3px solid transparent;padding:10px 0}
 #tabs [aria-pressed=true]{color:var(--ink);border-color:var(--accent)}
+#rankMenu{margin:12px 0}
+#rankMenu label{display:flex;align-items:center;gap:12px;font-weight:bold}
+#ranking{min-width:0;flex:1}
+#rankInfo,.simStats{font-size:.9375rem;color:var(--muted);line-height:1.45;margin:10px 0}
+.simStats strong{color:var(--ink)}
+.entry em.stats{font-variant-numeric:tabular-nums;display:block;margin-top:4px}
 #count{font-size:.875rem;margin:10px 0}
 #cards{background:white;border-radius:10px;overflow:hidden}
 #cards h2{padding:12px 0 6px;background:var(--bg);color:var(--accent)}
@@ -245,6 +251,8 @@ header,#tabs,#lineup .row,dialog .row{flex-wrap:wrap}
 </div></section>
 <div id=filters><label class=search><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6"/></svg><input type=search id=query aria-label="Search"></label>
 <div id=tabs><button>All</button><button>Original</button><button>Second Wind</button></div></div>
+<div id=rankMenu hidden><label>View <select id=ranking><option value=name>Alphabetical</option><option value=points>Tier list · points</option><option value=wins>First-place rate</option></select></label>
+<p id=rankInfo hidden>Tiers use average points per race. First-place rate shows how often a racer wins. <a href="https://magicalathlete.org/tier-list/" target="_blank" rel="noopener">MagicalAthlete.org</a> · 197,092 simulated races with 4–6 racers across four tracks, November 2026.</p></div>
 <p id=count></p><div id=cards></div>
 <section id=live hidden>
 <div class=row><span id=raceStatus></span><a id=editRace href="#checker">Edit lineup</a></div>
@@ -365,7 +373,7 @@ const roster=[
  [
   "Genius",
   "Call your main die result before rolling. A correct prediction earns another turn after this one.",
-  "Only Genius repeats in team play.",
+  "If you control two racers and guess correctly, take the extra turn with Genius alone. Your other racer waits until your next regular turn.",
   "Skipper",
   "A correct 1 loses the extra turn to Skipper. Predict something else."
  ],
@@ -1390,6 +1398,89 @@ function add(parent,tag,value){
  parent.append(node)
  return node
 }
+// [average victory points, first-place percentage], magicalathlete.org/tier-list/ (Nov 2026)
+const stats={"Sisyphus": ["3.40", "4.0"],
+"Streaker": ["3.29", "8.0"],
+"Scoocher": ["3.08", "45.1"],
+"Lovable Loser": ["2.98", "8.4"],
+"Romantic": ["2.48", "47.1"],
+"Flip Flop": ["2.25", "35.3"],
+"Hotel": ["2.20", "9.6"],
+"Understudy": ["2.11", "21.8"],
+"Heckler": ["2.08", "37.6"],
+"Twin": ["2.06", "27.8"],
+"Nemesis": ["2.04", "34.7"],
+"Egg": ["2.02", "23.7"],
+"Dicemonger": ["2.01", "27.3"],
+"Penguin": ["2.00", "35.7"],
+"Stepdad": ["1.95", "6.1"],
+"Legs": ["1.86", "29.1"],
+"Skipper": ["1.80", "28.6"],
+"Suckerfish": ["1.79", "24.4"],
+"Party Pooper": ["1.75", "20.3"],
+"Diva": ["1.74", "28.7"],
+"Nepo Baby": ["1.73", "30.7"],
+"Tail": ["1.70", "25.0"],
+"Overtaker": ["1.65", "25.5"],
+"Mush": ["1.64", "21.6"],
+"Stickler": ["1.64", "23.4"],
+"Cheerleader": ["1.63", "23.7"],
+"Bite Mark": ["1.59", "22.9"],
+"Hypnotist": ["1.57", "23.6"],
+"Magical Athlete": ["1.53", "26.4"],
+"Lackey": ["1.52", "23.3"],
+"Party Animal": ["1.52", "25.0"],
+"Magician": ["1.51", "19.7"],
+"Spoilsport": ["1.51", "6.9"],
+"Inchworm": ["1.50", "18.6"],
+"Copycat": ["1.47", "20.2"],
+"Kingtripper": ["1.47", "22.9"],
+"M.O.U.T.H.": ["1.46", "19.0"],
+"Doppelgängster": ["1.45", "20.8"],
+"Rocket Scientist": ["1.45", "22.3"],
+"Show-Off": ["1.42", "21.1"],
+"Leaptoad": ["1.39", "19.1"],
+"Duelist": ["1.37", "20.9"],
+"Gunk": ["1.37", "18.8"],
+"Kraken": ["1.36", "21.4"],
+"Hare": ["1.32", "20.3"],
+"Mastermind": ["1.32", "9.0"],
+"Stunner": ["1.32", "18.2"],
+"Hopfrog": ["1.28", "17.6"],
+"Gloth": ["1.27", "3.6"],
+"Le Saboteur": ["1.25", "16.1"],
+"Baba Yaga": ["1.24", "17.1"],
+"Genius": ["1.24", "18.5"],
+"Mole": ["1.19", "16.0"],
+"Third Wheel": ["1.18", "15.6"],
+"Alchemist": ["1.17", "14.9"],
+"The Hose": ["1.14", "14.3"],
+"Coach": ["1.11", "15.5"],
+"Banana": ["1.10", "13.7"],
+"Soulmate": ["1.10", "14.1"],
+"Mr. Dice Guy": ["1.05", "11.8"],
+"Speed Demon": ["1.04", "15.6"],
+"Hog Knight": ["1.03", "14.9"],
+"Blunderdog": ["1.00", "14.9"],
+"Icarus": ["0.96", "17.7"],
+"Centaur": ["0.94", "11.2"],
+"Blimp": ["0.91", "12.9"],
+"Huge Baby": ["0.90", "10.4"],
+"Critic": ["0.86", "9.7"],
+"Re-Runner": ["0.77", "8.8"],
+"Cheatah": ["0.74", "8.5"],
+"<NULL>": ["1.01", "13.1"]}
+function tier(name){
+ if(!stats[name])return 'Unrated'
+ const pts=Number(stats[name][0])
+ return 'Tier '+(pts>=2.5?'S':pts>=2?'A':pts>=1.5?'B':pts>=1.2?'C':'D')
+}
+function numbers(name,winsFirst=false){
+ if(!stats[name])return 'Not simulated'
+ const [points,rate]=stats[name]
+ const parts=[points+' pts/race',rate+'% first']
+ return (winsFirst?parts.reverse():parts).join(' · ')
+}
 const racers=roster.map(([name,skill,tip,other,note],i)=>({name,skill,tip,other,note,box:i<36?'Original':'Second Wind'}))
 const dialog=el('profile'),bio=el('bio'),cards=el('cards'),tabs=[...el('tabs').children]
 let page,filter=0,historyStack=[],hits=[]
@@ -1704,9 +1795,17 @@ function drawSheet(){
  add(heading,'h2',name).id='racerName'
  const skill=add(title,'p',r.skill)
  skill.className='skill'
+ const sim=add(bio,'div','')
+ sim.className='simStats'
+ add(sim,'strong',tier(name)+' · '+numbers(name))
+ sim.append(' · ')
+ const source=add(sim,'a','Simulation data')
+ source.href='https://magicalathlete.org/tier-list/'
+ source.target='_blank'
+ source.rel='noopener'
  const timing=add(bio,'div','')
  timing.className='timing'
- add(timing,'strong','Timing tip')
+ add(timing,'strong',name==='Genius'?'Who gets the extra turn?':'Good to know')
  add(timing,'p',r.tip)
  matchupPicks(name)
  add(bio,'h3','Key matchups')
@@ -1761,8 +1860,13 @@ function render(){
  }
  cards.replaceChildren()
  cards.className=combo?'grid':''
+ const mode=combo?'name':el('ranking').value
+ const ranked=mode!=='name'
+ el('rankInfo').hidden=!ranked
+ const score=r=>Number(stats[r.name]?.[mode==='wins'?1:0]??-1)
+ const list=ranked?[...racers].sort((a,b)=>score(b)-score(a)):racers
  let prev='',total=0
- for(const r of racers){
+ for(const r of list){
  const {name,skill,tip,other,note,box}=r
  if(filter&&tabs[filter].textContent!==box)continue
  if(!normalize(combo?name:[name,skill,tip,other,note].join(' ')).includes(q))continue
@@ -1782,14 +1886,15 @@ function render(){
  }
  }
  }else{
- const letter=normalize(name)[0].toUpperCase()
+ const letter=!ranked?normalize(name)[0].toUpperCase():mode==='wins'&&stats[name]?'First-place rate':tier(name)
  if(prev!==letter)add(cards,'h2',letter)
  prev=letter
  const btn=add(cards,'button','')
  btn.className='entry'
  portrait(btn,name)
  const text=add(btn,'span',name)
- add(text,'em',skill)
+ if(ranked)add(text,'em',numbers(name,mode==='wins')).className='stats'
+ else add(text,'em',skill)
  btn.insertAdjacentHTML('beforeend','<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>')
  btn.onclick=()=>{
  cards.querySelector('[aria-current]')?.removeAttribute('aria-current')
@@ -1809,6 +1914,7 @@ function filterList(){
  if(top<=header+1 && el('filters').style.position==='sticky')window.scrollTo(0,Math.max(0,el(page==='checker'?'lineup':'intro').getBoundingClientRect().bottom+scrollY-header))
  render()
 }
+el('ranking').onchange=filterList
 el('query').oninput=filterList
 const views=new Map()
 history.scrollRestoration='manual'
@@ -1819,6 +1925,7 @@ function route(){
  const guide=page==='guide',combo=page==='checker',race=page==='live'
  el('intro').hidden=race
  el('live').hidden=!race
+ el('rankMenu').hidden=page!=='almanac'
  el('filters').hidden=race
  el('referee').hidden=!guide
  el('count').hidden=race
